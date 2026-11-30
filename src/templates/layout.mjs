@@ -3,7 +3,7 @@ export const SITE = {
   url: 'https://nickmolinamedia.com',
   phone: '720-625-2561',
   tel: '+17206252561',
-  email: 'nick.molina@icloud.com',
+  email: 'nick@nickmolinamedia.com',
   instagram: 'https://instagram.com/nickmolinamedia',
   facebook: 'https://facebook.com/nickmolinamedia',
 };
