@@ -1,4 +1,4 @@
-import { video, whoGrid, SITE } from '../templates/layout.mjs';
+import { video, whoGrid, SITE, videoPause } from '../templates/layout.mjs';
 
 export const HOME_FAQ = [
   { q: "When should I call you?", a: "A week or two before a project wraps. The best footage happens around final walkthrough, before furniture and daily life move in." },
@@ -41,12 +41,13 @@ export function home(projects) {
       <p class="hero__sub fade-up">I film finished kitchens, baths, additions, and custom homes across the Front Range. You get the film, reels, and photos that win the next bid.</p>
       <div class="hero__actions fade-up">
         <a class="btn btn--blue" href="./contact" data-magnetic>Book a project shoot</a>
-        <a class="btn btn--ghost" href="./work" data-magnetic>See the work <span class="arrow">&rarr;</span></a>
+        <button class="btn btn--ghost" type="button" data-film="./media/film-summit1.mp4" data-magnetic aria-label="Watch the one-minute Summit Custom Builders film, with sound"><svg class="btn__play" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg> Watch a 1-minute film</button>
       </div>
     </div>
-    <ul class="hero__chips fade-up"><li>One visit</li><li>Film in 7 days</li><li>No contract</li><li>You own every file</li><li>Denver + Front Range</li></ul>
+    <ul class="hero__chips fade-up"><li>First film $750</li><li>One visit</li><li>Film in 7 days</li><li>No contract</li><li>You own every file</li></ul>
   </div>
   <div class="hero__scroll"><i></i><span>Scroll</span></div>
+  ${videoPause}
 </section>
 
 <!-- SHIFT: pinned room sequence -->
@@ -245,23 +246,23 @@ export function home(projects) {
       <div class="pkg" data-slide="left">
         <div class="pkg__tag">One visit</div>
         <h3>Project Film</h3>
-        <div class="pkg__price"><strong>$950</strong>per finished project &middot; $750 for your first</div>
+        <div class="pkg__price"><strong>$950</strong>per finished project &middot; <b>$750 for your first</b></div>
         <ul><li>45 to 60 second cinematic project film</li><li>Three vertical reels for Instagram and Facebook</li><li>20+ edited photos, wide to detail</li><li>Delivered in 7 days</li></ul>
-        <a class="btn btn--blue" href="./contact">Book a project shoot</a>
+        <a class="btn btn--blue" href="./contact?package=project-film">Book a project shoot</a>
       </div>
       <div class="pkg pkg--hero" data-slide="up">
         <div class="pkg__tag">One project, three visits</div>
         <h3>Build Story</h3>
         <div class="pkg__price"><strong>$1,900</strong>per project &middot; before, during, reveal</div>
         <ul><li>Visit one: the before, same angles you'll see again at the end</li><li>Middle visit: framing, tile day, or cabinet install</li><li>Final visit: the reveal</li><li>Before-and-after film, project film, six reels, 30+ photos</li></ul>
-        <a class="btn btn--ghost" href="./contact">Book a Build Story</a>
+        <a class="btn btn--ghost" href="./contact?package=build-story">Book a Build Story</a>
       </div>
       <div class="pkg" data-slide="right">
         <div class="pkg__tag">Every month</div>
         <h3>Builder Film Plan</h3>
         <div class="pkg__price"><strong>$1,200</strong>per month &middot; six-month plan</div>
         <ul><li>One finished-project film shoot a month</li><li>One in-progress visit a month</li><li>Reels and photos posted to your Google Business Profile</li><li>Your feeds stay current while the reveals are months out</li></ul>
-        <a class="btn btn--ghost" href="./contact">Talk about the plan</a>
+        <a class="btn btn--ghost" href="./contact?package=film-plan">Talk about the plan</a>
       </div>
     </div>
     <p class="packages__note fade-up"><span><strong>Founding builder intro.</strong> The first five builders get their first Project Film for $750 in exchange for permission to feature the project.</span><a href="./builders">See the details <span class="arrow">&rarr;</span></a></p>
@@ -271,7 +272,7 @@ export function home(projects) {
         <h3 class="display d-4" style="margin-top:12px">Signature Website, built around your footage.</h3>
         <p class="muted" style="margin-top:10px; max-width:60ch">A cinematic home page and a project page for every job we film, built by me so the film and the site are made for each other. From $2,500.</p>
       </div>
-      <a class="btn btn--blue" href="./contact" data-magnetic>Ask about a site</a>
+      <a class="btn btn--blue" href="./contact?package=website" data-magnetic>Ask about a site</a>
     </div>
   </div>
 </section>

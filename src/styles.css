@@ -342,7 +342,7 @@ em { font-style: italic; }
 .form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--blue); outline-offset: 0; border-color: var(--blue); }
 .form .full { grid-column: 1 / -1; }
 .form .btn { grid-column: 1 / -1; justify-content: center; }
-.form__ok { display: none; padding: 24px; background: var(--navy); color: var(--white); border-radius: 14px; margin-top: 24px; }
+.form__ok { padding: 24px; background: var(--navy); color: var(--white); border-radius: 14px; margin-top: 24px; }
 @media (max-width: 700px) { .form { grid-template-columns: 1fr; } }
 .contact-aside { display: grid; gap: 24px; }
 .contact-aside a { font-family: var(--serif); font-size: clamp(28px, 3vw, 40px); display: block; }
@@ -661,3 +661,49 @@ video { background-size: cover; background-position: center; background-repeat: 
 @media (max-width: 1180px) { .nav__links { gap: 22px; } }
 /* The menu on phones now holds seven links: keep them inside a short screen */
 .menu__links a { font-size: clamp(36px, min(11vw, 7.2vh), 72px); }
+
+/* ---------- Audit fixes (2026-12-01) ---------- */
+/* Slide-in entrances start up to 64px off to the side. Clip that sideways overflow at the page so phones never
+   widen the layout (which pushed the menu button and the pinned booking bar off screen). clip, unlike hidden,
+   makes no scroll container, so pins and position: fixed keep working. */
+html, body { overflow-x: clip; }
+main, .footer { overflow-x: clip; }
+
+/* Small labels on light surfaces: camel is 1.9:1 there, walnut reads at about 12:1 */
+.light .eyebrow, .light-page .eyebrow, .work-strip .eyebrow, .pkg:not(.pkg--hero) .pkg__tag { color: var(--walnut); }
+/* The work strip is a light band without the .light class, so its secondary text needs the dark muted tone */
+.work-strip .muted { color: var(--muted-dark); }
+
+/* Prices read in full ink; the first-project price is the hook, so it gets weight */
+.pkg__price strong { color: var(--ink); }
+.pkg--hero .pkg__price strong { color: var(--white); }
+.pkg__price b { font-weight: 700; color: var(--ink); }
+.pkg--hero .pkg__price b { color: var(--white); }
+
+/* iPhone zooms the page into any field under 16px */
+.form input, .form select, .form textarea { font-size: 16px; letter-spacing: 0; }
+
+/* Hero: the film button carries a drawn play mark */
+.btn__play { width: 10px; height: 12px; flex: none; fill: currentColor; }
+.form__ok:empty { display: none; }
+.form__req { margin-left: 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--walnut); font-weight: 700; }
+.form__err { margin: 0; padding: 16px 20px; border-radius: 12px; background: rgba(64, 40, 36, 0.08); border: 1px solid rgba(64, 40, 36, 0.28); color: var(--walnut); font-size: 15px; }
+.form__err a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Pause control on looping hero videos */
+.vid-pause { position: absolute; z-index: 3; right: var(--gutter); bottom: clamp(28px, 5vh, 48px); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--white); background: rgba(0, 12, 38, 0.45); border: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background var(--d-micro) var(--ease), border-color var(--d-micro) var(--ease); }
+.vid-pause:hover { background: rgba(0, 12, 38, 0.7); border-color: rgba(247, 245, 241, 0.4); }
+.vid-pause svg { width: 12px; height: 14px; fill: currentColor; }
+.vid-pause__play, .vid-pause.is-paused .vid-pause__pause { display: none; }
+.vid-pause.is-paused .vid-pause__play { display: block; }
+@media (max-width: 900px) { .vid-pause { top: 84px; bottom: auto; } }
+/* The website banner is a dark panel inside a light section, so its label keeps the camel used on dark */
+.light .site-banner .eyebrow { color: var(--camel); }
+/* The film dialog becomes visible the instant it opens (it still fades in), so focus can move into it at once */
+.modal.is-open { transition: opacity 0.4s, visibility 0s; }
+/* Fields fill their column and never grow past it (a long package option would otherwise widen the form on phones) */
+.form label { min-width: 0; }
+.form input, .form select, .form textarea { width: 100%; min-width: 0; max-width: 100%; }
+.light-page .cta .eyebrow { color: var(--camel); }
+/* Home hero on phones: the copy fills the screen top to bottom, so the pause control sits beside the last row of chips */
+@media (max-width: 900px) { #hero .vid-pause { top: auto; bottom: 112px; } }

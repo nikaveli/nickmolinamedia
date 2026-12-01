@@ -114,7 +114,7 @@ ${body}
 
   <a class="mobile-cta" href="${base}contact">Book a shoot</a>
 
-  <div class="modal" id="filmModal" aria-hidden="true" role="dialog" aria-label="Project film">
+  <div class="modal" id="filmModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project film">
     <button class="modal__close" id="filmClose" aria-label="Close">&times;</button>
     <div class="modal__body"><video id="filmVideo" controls playsinline preload="none"></video></div>
   </div>
@@ -129,6 +129,9 @@ export function video(src, { poster, cls = '', base = './' } = {}) {
   return `<video class="${cls}" muted playsinline loop preload="metadata" data-src="${base}media/${src}"${p}></video>`;
 }
 
+// Pause control for a looping hero video (WCAG 2.2.2). main.js wires it to the video in the same section.
+export const videoPause = `<button class="vid-pause" type="button" aria-label="Pause the background video"><svg class="vid-pause__pause" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0h3.5v14H1zM7.5 0H11v14H7.5z"/></svg><svg class="vid-pause__play" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0l11 7-11 7z"/></svg></button>`;
+
 // Full-bleed footage hero for inner pages. The frame opens like a film gate on arrival (see main.js).
 // `lines` is the h1, one entry per line; `media` is a path under /media without extension.
 export function filmHero({ lines, lead = '', media, poster, base = './', foot = '', cls = '' }) {
@@ -137,6 +140,7 @@ export function filmHero({ lines, lead = '', media, poster, base = './', foot = 
 <section class="film-hero ${cls}" data-film-hero>
   <div class="film-hero__media"><video muted playsinline loop autoplay preload="auto" poster="${base}media/${p}" src="${base}media/${media}.mp4" aria-hidden="true"></video></div>
   <div class="film-hero__shade"></div>
+  ${videoPause}
   <div class="film-hero__copy">
     <h1 class="display d-1 film-hero__title">${lines.map((l) => `<span class="line"><span>${l}</span></span>`).join('')}</h1>
     ${lead ? `<p class="lead film-hero__lead fh-in">${lead}</p>` : ''}

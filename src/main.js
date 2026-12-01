@@ -73,9 +73,23 @@ const loadIO = new IntersectionObserver((entries) => {
   }
 }, { rootMargin: '120% 0px' });
 const playIO = new IntersectionObserver((entries) => {
-  for (const e of entries) e.isIntersecting ? e.target.play?.().catch(() => {}) : e.target.pause?.();
+  for (const e of entries) (e.isIntersecting && !reduce && !e.target.dataset.held) ? e.target.play?.().catch(() => {}) : e.target.pause?.();
 }, { threshold: 0.05 });
 $$('video[data-src]').forEach((v) => { loadIO.observe(v); playIO.observe(v); });
+
+/* ---------- Looping hero videos: honour Reduce Motion, and give people a pause control ---------- */
+if (reduce) $$('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.dataset.held = '1'; v.pause(); });
+$$('.vid-pause').forEach((b) => {
+  const v = b.closest('section')?.querySelector('#heroVideo, .film-hero__media video');
+  if (!v) { b.remove(); return; }
+  const show = (held) => { b.classList.toggle('is-paused', held); b.setAttribute('aria-label', held ? 'Play the background video' : 'Pause the background video'); };
+  show(reduce);
+  b.addEventListener('click', () => {
+    const hold = !v.dataset.held;
+    if (hold) { v.dataset.held = '1'; v.pause(); } else { delete v.dataset.held; v.play?.().catch(() => {}); }
+    show(hold);
+  });
+});
 
 /* ---------- Hero video: pick the 9:16 or 16:9 cut, re-check on resize ---------- */
 const heroVideo = $('#heroVideo');
@@ -88,7 +102,7 @@ if (heroVideo) {
     heroVideo.src = want;
     heroVideo.poster = mobile ? heroVideo.dataset.mobilePoster : heroVideo.dataset.poster;
     heroVideo.load();
-    heroVideo.play?.().catch(() => {});
+    if (!reduce && !heroVideo.dataset.held) heroVideo.play?.().catch(() => {});
   };
   pick();
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(pick, 250); });
@@ -132,9 +146,23 @@ const menuTl = gsap.timeline({ paused: true })
 toggle?.addEventListener('click', () => {
   menuOpen = !menuOpen;
   toggle.setAttribute('aria-expanded', String(menuOpen));
+  toggle.setAttribute('aria-label', menuOpen ? 'Close menu' : 'Open menu');
   menu.setAttribute('aria-hidden', String(!menuOpen));
   document.body.style.overflow = menuOpen ? 'hidden' : '';
   menuOpen ? menuTl.play() : menuTl.reverse();
+  if (menuOpen) setTimeout(() => $('.menu__links a', menu)?.focus({ preventScroll: true }), 80);
+});
+// Keyboard: Escape closes; Tab cycles between the toggle and the menu's links while it is open.
+document.addEventListener('keydown', (e) => {
+  if (!menuOpen) return;
+  if (e.key === 'Escape') { toggle.click(); toggle.focus(); return; }
+  if (e.key !== 'Tab') return;
+  const stops = [toggle, ...$$('a', menu)];
+  const i = stops.indexOf(document.activeElement);
+  const last = stops.length - 1;
+  if (i === -1) { e.preventDefault(); stops[0].focus(); }
+  else if (e.shiftKey && i === 0) { e.preventDefault(); stops[last].focus(); }
+  else if (!e.shiftKey && i === last) { e.preventDefault(); stops[0].focus(); }
 });
 
 /* =====================================================================
@@ -160,13 +188,13 @@ if (hero) {
     gsap.set('#heroMedia', { clipPath: 'inset(0% 0% 0% 0% round 0px)' });
     const tl = gsap.timeline({
       scrollTrigger: {
-        id: 'hero', trigger: hero, start: 'top top', end: () => (desk ? '+=190%' : '+=150%'),
+        id: 'hero', trigger: hero, start: 'top top', end: () => (desk ? '+=120%' : '+=100%'),
         pin: true, scrub: SCENE_SCRUB, anticipatePin: 1, refreshPriority: 3, invalidateOnRefresh: true,
         onLeaveBack: hardRewind, onLeave: hardFinish,
       },
     });
     tl.to('#heroContent', { opacity: 0, y: -80, duration: 0.3, ease: 'none' }, 0)
-      .to('.hero__scroll', { opacity: 0, duration: 0.15, ease: 'none' }, 0)
+      .to('.hero__scroll, #hero .vid-pause', { autoAlpha: 0, duration: 0.15, ease: 'none' }, 0)
       .to('#heroMedia', { clipPath: desk ? 'inset(16% 20% 16% 20% round 28px)' : 'inset(22% 8% 22% 8% round 22px)', duration: 0.7, ease: 'power2.inOut' }, 0.12)
       .to('#heroVideo', { scale: 1, duration: 0.7, ease: 'power2.inOut' }, 0.12)
       .to('#heroDim', { opacity: 1, duration: 0.3, ease: 'none' }, 0.3)
@@ -205,7 +233,7 @@ if (hero) {
 $$('[data-film-hero]').forEach((fh) => {
   const media = $('.film-hero__media', fh), vid = $('video', media), copy = $('.film-hero__copy', fh);
   const lines = $$('.film-hero__title .line > span', fh), rest = $$('.fh-in', fh);
-  vid.play?.().catch(() => {});
+  if (!reduce) vid.play?.().catch(() => {});
   motion(() => {
     gsap.set(media, { clipPath: 'inset(36% 0% 36% 0%)' });
     gsap.set(vid, { scale: 1.28 });
@@ -270,7 +298,7 @@ if (shift) {
     gsap.set(lines, { opacity: 0, y: 40 });
     const tl = gsap.timeline({
       scrollTrigger: {
-        id: 'shift', trigger: shift, start: 'top top', end: () => (desk ? '+=280%' : '+=220%'),
+        id: 'shift', trigger: shift, start: 'top top', end: () => (desk ? '+=160%' : '+=130%'),
         pin: true, scrub: SCENE_SCRUB, anticipatePin: 1, refreshPriority: 2, invalidateOnRefresh: true,
         onLeaveBack: hardRewind, onLeave: hardFinish,
         onUpdate: (self) => {
@@ -528,13 +556,7 @@ if ($('.is-portfolio') || document.body.classList.contains('is-portfolio')) {
     return () => hero.removeEventListener('mousemove', move);
   });
   // Tile lightbox: reuse the film modal with a looping clip
-  $$('[data-clip]').forEach((b) => b.addEventListener('click', () => {
-    const v = $('#filmVideo'); v.loop = true; v.src = './media/clips/' + b.dataset.clip + '.mp4';
-    const mod = $('#filmModal'); mod.classList.add('is-open'); mod.setAttribute('aria-hidden', 'false');
-    mod.classList.toggle('modal--v', b.classList.contains('tile--v'));
-    gsap.fromTo('.modal__body', { scale: 0.96, y: 16 }, { scale: 1, y: 0, duration: 0.5, ease: T.enter });
-    v.play().catch(() => {});
-  }));
+  $$('[data-clip]').forEach((b) => b.addEventListener('click', () => openFilm('./media/clips/' + b.dataset.clip + '.mp4', { loop: true, vertical: b.classList.contains('tile--v') })));
 }
 
 /* ---------- Generic reveals: masked lines, blur-in blocks. Play once. ---------- */
@@ -608,18 +630,32 @@ if (filters) {
 }
 
 /* ---------- Film modal ---------- */
-const modal = $('#filmModal'), filmVideo = $('#filmVideo');
-$$('[data-film]').forEach((b) => b.addEventListener('click', () => {
-  filmVideo.src = b.dataset.film;
+const modal = $('#filmModal'), filmVideo = $('#filmVideo'), filmClose = $('#filmClose');
+let filmOpener = null;
+function openFilm(src, { loop = false, vertical = false } = {}) {
+  filmOpener = document.activeElement;
+  filmVideo.loop = loop; filmVideo.src = src;
+  modal.classList.toggle('modal--v', vertical);
   modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false');
   gsap.fromTo('.modal__body', { scale: 0.96, y: 16 }, { scale: 1, y: 0, duration: 0.5, ease: T.enter });
   filmVideo.play().catch(() => {});
-}));
+  filmClose.focus({ preventScroll: true });
+}
+$$('[data-film]').forEach((b) => b.addEventListener('click', () => openFilm(b.dataset.film)));
 const closeModal = () => {
   gsap.to('.modal__body', { scale: 0.97, y: 10, duration: 0.25, ease: T.exit });
   modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true');
   filmVideo.pause(); filmVideo.removeAttribute('src'); filmVideo.load();
+  filmOpener?.focus?.({ preventScroll: true }); filmOpener = null;
 };
+// Tab stays between the close button and the player's controls while the film is open.
+modal?.addEventListener('keydown', (e) => {
+  if (e.key !== 'Tab') return;
+  const stops = [filmClose, filmVideo];
+  const i = stops.indexOf(document.activeElement);
+  e.preventDefault();
+  stops[(i + (e.shiftKey ? -1 : 1) + stops.length) % stops.length].focus();
+});
 $('#filmClose')?.addEventListener('click', closeModal);
 modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
@@ -644,15 +680,22 @@ if (!reduce) mm.add('(pointer: fine)', () => {
 const form = $('#shootForm');
 form?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const btn = $('button[type=submit]', form); btn.disabled = true; btn.textContent = 'Sending…';
+  const btn = $('button[type=submit]', form), err = $('#formErr'); btn.disabled = true; btn.textContent = 'Sending…'; err.hidden = true;
   try {
     const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
     if (!r.ok) throw new Error('send failed');
-    const ok = $('#formOk'); ok.style.display = 'block';
+    err.hidden = true;
+    const ok = $('#formOk'); ok.textContent = "Got it. I'll call or text you within one business day to lock in a date.";
     gsap.from(ok, { y: 12, opacity: 0, duration: 0.5, ease: T.enter });
     form.reset(); btn.textContent = 'Sent';
-  } catch { btn.disabled = false; btn.textContent = 'Try again'; }
+  } catch { btn.disabled = false; btn.textContent = 'Try again'; err.hidden = false; }
 });
+// A package button elsewhere on the site arrives as ?package=…; preselect it so the choice carries through.
+const pkgSelect = $('#formPackage');
+if (pkgSelect) {
+  const want = { 'project-film': 'Project Film', 'build-story': 'Build Story', 'film-plan': 'Builder Film Plan', website: 'Signature Website' }[new URLSearchParams(location.search).get('package')];
+  if (want) pkgSelect.value = want;
+}
 
 /* ---------- Arriving on an in-page link from another page (the menu's Pricing link) ----------
    The browser jumps to the anchor before the pinned scenes have added their scroll length, so it lands

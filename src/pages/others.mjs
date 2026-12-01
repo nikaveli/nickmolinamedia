@@ -104,23 +104,23 @@ ${filmHero({ lines: ['Video for builders', 'too busy', 'to market.'], media: 'ro
       <div class="pkg" data-slide="left">
         <div class="pkg__tag">One visit</div>
         <h3>Project Film</h3>
-        <div class="pkg__price"><strong>$950</strong>per finished project &middot; $750 for your first</div>
+        <div class="pkg__price"><strong>$950</strong>per finished project &middot; <b>$750 for your first</b></div>
         <ul><li>45 to 60 second cinematic project film</li><li>Three vertical reels for Instagram and Facebook</li><li>20+ edited photos, wide to detail</li><li>Delivered in 7 days</li></ul>
-        <a class="btn btn--blue" href="./contact">Book a project shoot</a>
+        <a class="btn btn--blue" href="./contact?package=project-film">Book a project shoot</a>
       </div>
       <div class="pkg pkg--hero" data-slide="up">
         <div class="pkg__tag">One project, three visits</div>
         <h3>Build Story</h3>
         <div class="pkg__price"><strong>$1,900</strong>per project &middot; before, during, reveal</div>
         <ul><li>Visit one: the before, same angles you'll see again at the end</li><li>Middle visit: framing, tile day, or cabinet install</li><li>Final visit: the reveal</li><li>Before-and-after film, project film, six reels, 30+ photos</li></ul>
-        <a class="btn btn--ghost" href="./contact">Book a Build Story</a>
+        <a class="btn btn--ghost" href="./contact?package=build-story">Book a Build Story</a>
       </div>
       <div class="pkg" data-slide="right">
         <div class="pkg__tag">Every month</div>
         <h3>Builder Film Plan</h3>
         <div class="pkg__price"><strong>$1,200</strong>per month &middot; six-month plan</div>
         <ul><li>One finished-project film shoot a month</li><li>One in-progress visit a month</li><li>Reels and photos posted to your Google Business Profile</li><li>Your feeds stay current while the reveals are months out</li></ul>
-        <a class="btn btn--ghost" href="./contact">Talk about the plan</a>
+        <a class="btn btn--ghost" href="./contact?package=film-plan">Talk about the plan</a>
       </div>
     </div>
     <div class="site-banner" data-slide="up">
@@ -129,7 +129,7 @@ ${filmHero({ lines: ['Video for builders', 'too busy', 'to market.'], media: 'ro
         <h3 class="display d-4" style="margin-top:12px">Signature Website, built around your footage.</h3>
         <p class="muted" style="margin-top:10px; max-width:60ch">A cinematic home page and a project page for every job we film, built by me so the film and the site are made for each other. From $2,500.</p>
       </div>
-      <a class="btn btn--blue" href="./contact" data-magnetic>Ask about a site</a>
+      <a class="btn btn--blue" href="./contact?package=website" data-magnetic>Ask about a site</a>
     </div>
     <div class="grid-2 grid-2--3" style="margin-top:64px">
       <div class="fade-up"><h3 class="display d-4">Founding builder intro</h3><p class="muted" style="margin-top:12px">The first five builders get their first Project Film for $750 in exchange for permission to feature the project.</p></div>
@@ -192,17 +192,25 @@ ${filmHero({ lines: ['Got a project', 'wrapping up?'], media: 'clips/u136', post
     <form class="form fade-up" id="shootForm" action="https://formspree.io/f/mnpdrbrj" method="POST">
       <input type="hidden" name="_subject" value="New project shoot request from nickmolinamedia.com" />
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
-      <label>Name<input name="name" required autocomplete="name" /></label>
+      <label class="full">What you're booking<select name="package" id="formPackage">
+        <option value="Not sure yet">Not sure yet</option>
+        <option value="Project Film">Project Film: one visit, $950 ($750 for your first)</option>
+        <option value="Build Story">Build Story: three visits, $1,900</option>
+        <option value="Builder Film Plan">Builder Film Plan: $1,200 a month</option>
+        <option value="Signature Website">Signature Website: from $2,500</option>
+      </select></label>
+      <label><span>Name <span class="form__req">Required</span></span><input name="name" required autocomplete="name" /></label>
       <label>Company<input name="company" autocomplete="organization" /></label>
-      <label>Phone<input name="phone" type="tel" required autocomplete="tel" /></label>
+      <label><span>Phone <span class="form__req">Required</span></span><input name="phone" type="tel" required autocomplete="tel" /></label>
       <label>Email<input name="email" type="email" autocomplete="email" /></label>
-      <label>Project type<select name="project"><option>Kitchen</option><option>Bath</option><option>Addition</option><option>Whole home</option><option>Custom home</option><option>Other</option></select></label>
-      <label>City<input name="city" /></label>
-      <label class="full">Expected finish date<input name="finish" type="date" /></label>
+      <label>Project type<select name="project"><option value="">Choose one</option><option>Kitchen</option><option>Bath</option><option>Addition</option><option>Whole home</option><option>Custom home</option><option>Other</option></select></label>
+      <label>City<input name="city" autocomplete="address-level2" /></label>
+      <label class="full">Finish date, if a project is wrapping up<input name="finish" type="date" /></label>
       <label class="full">Anything else<textarea name="notes" rows="4"></textarea></label>
       <button class="btn btn--blue btn--lg" type="submit">Request a shoot</button>
       <p class="full muted" style="margin:0; font-size:14px; text-align:center">No contract. Flat price. You own every file.</p>
-      <div class="form__ok full" id="formOk">Got it. I'll call or text you within one business day to lock in a date.</div>
+      <p class="form__err full" id="formErr" role="alert" hidden>That didn't send. Call or text me at <a href="tel:${SITE.tel}">${SITE.phone}</a>, or try the button again.</p>
+      <div class="form__ok full" id="formOk" role="status" aria-live="polite"></div>
     </form>
     <aside class="contact-aside">
       <div data-slide="right"><p class="eyebrow">Call or text</p><a href="tel:${SITE.tel}">${SITE.phone}</a></div>

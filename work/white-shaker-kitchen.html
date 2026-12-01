@@ -69,6 +69,7 @@
 <section class="film-hero film-hero--project" data-film-hero>
   <div class="film-hero__media"><video muted playsinline loop autoplay preload="auto" poster="../media/p-white-kitchen.jpg" src="../media/p-white-kitchen.mp4" aria-hidden="true"></video></div>
   <div class="film-hero__shade"></div>
+  <button class="vid-pause" type="button" aria-label="Pause the background video"><svg class="vid-pause__pause" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0h3.5v14H1zM7.5 0H11v14H7.5z"/></svg><svg class="vid-pause__play" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0l11 7-11 7z"/></svg></button>
   <div class="film-hero__copy">
     <h1 class="display d-1 film-hero__title"><span class="line"><span>White Shaker Kitchen</span></span></h1>
     
@@ -147,7 +148,7 @@
 
   <a class="mobile-cta" href="../contact">Book a shoot</a>
 
-  <div class="modal" id="filmModal" aria-hidden="true" role="dialog" aria-label="Project film">
+  <div class="modal" id="filmModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project film">
     <button class="modal__close" id="filmClose" aria-label="Close">&times;</button>
     <div class="modal__body"><video id="filmVideo" controls playsinline preload="none"></video></div>
   </div>
