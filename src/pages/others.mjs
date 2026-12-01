@@ -187,7 +187,7 @@ ${closing()}`;
 
 export function contact() {
   return `
-${filmHero({ lines: ['Got a project', 'wrapping up?'], media: 'clips/u136', poster: 'hero-u136.jpg', cls: 'film-hero--short', lead: "Tell me where and when. I'll get back to you within one business day." })}
+${filmHero({ lines: ['Got a project', 'wrapping up?'], media: 'clips/u136', poster: 'hero-u136.jpg', cls: 'film-hero--short', lead: "Tell me where and when. I'll get back to you within one business day.", foot: `<a class="btn btn--blue" href="tel:${SITE.tel}">Call ${SITE.phone}</a><a class="btn btn--ghost" href="sms:${SITE.tel}">Text me</a><span class="film-hero__or">or fill in the form below</span>` })}
 <section class="section light">
   <div class="wrap grid-2">
     <form class="form fade-up" id="shootForm" action="https://formspree.io/f/mnpdrbrj" method="POST">

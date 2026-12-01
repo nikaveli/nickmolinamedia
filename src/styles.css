@@ -761,3 +761,14 @@ main, .footer { overflow-x: clip; }
 /* Work filters on phones: the row scrolls sideways, so its right edge fades to show there is more */
 @media (max-width: 900px) { .work-bar .filters { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); } }
 @media (max-width: 700px) { .modal__end { gap: 14px; padding: 16px; } .modal__end .display { font-size: 22px; } .modal__end .btn { padding: 10px 16px; font-size: 14px; } }
+
+/* ---------- Thirty-second test: a builder can text from any page, and call or text first on Contact ---------- */
+.mobile-cta { background: none; padding: 0; border-radius: 0; box-shadow: none; gap: 10px; }
+@media (max-width: 900px) { .mobile-cta { display: flex; } }
+.mobile-cta a { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px; border-radius: 999px; font-weight: 700; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+.mobile-cta__text { flex: 0 0 auto; padding-inline: 20px; background: var(--navy); color: var(--white); border: 1px solid rgba(247, 245, 241, 0.24); }
+.mobile-cta__text svg { width: 18px; height: 18px; fill: currentColor; }
+.mobile-cta__book { flex: 1 1 auto; background: var(--blue); color: var(--navy); }
+.is-contact .film-hero__foot { align-items: center; gap: 12px; margin-top: 28px; }
+.film-hero__foot .btn { text-decoration: none; }
+.film-hero__or { color: rgba(247, 245, 241, 0.78); font-size: 14px; }
