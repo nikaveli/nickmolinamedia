@@ -77,12 +77,13 @@
 </section>
 <section class="light work-bar">
   <div class="wrap">
-    <div class="filters fade-up" id="filters">
-      <button class="is-active" data-filter="all">All</button>
-      <button data-filter="kitchens">Kitchens</button>
-      <button data-filter="baths">Baths</button>
-      <button data-filter="additions">Additions</button>
-      <button data-filter="whole">Whole home</button>
+    <h2 class="sr-only">Finished projects</h2>
+    <div class="filters fade-up" id="filters" role="group" aria-label="Filter projects by room">
+      <button type="button" class="is-active" aria-pressed="true" data-filter="all">All</button>
+      <button type="button" aria-pressed="false" data-filter="kitchens">Kitchens</button>
+      <button type="button" aria-pressed="false" data-filter="baths">Baths</button>
+      <button type="button" aria-pressed="false" data-filter="additions">Additions</button>
+      <button type="button" aria-pressed="false" data-filter="whole">Whole home</button>
     </div>
   </div>
   <div class="wrap work-grid" id="workGrid">
@@ -204,7 +205,12 @@
 
   <div class="modal" id="filmModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project film">
     <button class="modal__close" id="filmClose" aria-label="Close">&times;</button>
-    <div class="modal__body"><video id="filmVideo" controls playsinline preload="none"></video></div>
+    <div class="modal__body"><video id="filmVideo" controls playsinline preload="none"></video>
+      <div class="modal__end" id="filmEnd" hidden>
+        <p class="display d-4">Want your next project filmed like this?</p>
+        <div class="modal__end-actions"><a class="btn btn--blue" href="./contact?package=project-film">Book a project shoot</a><button class="btn btn--ghost" type="button" id="filmReplay">Watch again</button></div>
+      </div>
+    </div>
   </div>
 
   <script type="module" src="./src/main.js"></script>

@@ -45,12 +45,13 @@ export function work(projects) {
 ${filmHero({ lines: ['The work.'], media: 'clips/u081', poster: 'hero-u081.jpg', lead: `${projects.length} finished projects from one Denver builder, Summit Custom Builders, every one filmed on site in a single visit. This is what your next homeowner would see.` })}
 <section class="light work-bar">
   <div class="wrap">
-    <div class="filters fade-up" id="filters">
-      <button class="is-active" data-filter="all">All</button>
-      <button data-filter="kitchens">Kitchens</button>
-      <button data-filter="baths">Baths</button>
-      <button data-filter="additions">Additions</button>
-      <button data-filter="whole">Whole home</button>
+    <h2 class="sr-only">Finished projects</h2>
+    <div class="filters fade-up" id="filters" role="group" aria-label="Filter projects by room">
+      <button type="button" class="is-active" aria-pressed="true" data-filter="all">All</button>
+      <button type="button" aria-pressed="false" data-filter="kitchens">Kitchens</button>
+      <button type="button" aria-pressed="false" data-filter="baths">Baths</button>
+      <button type="button" aria-pressed="false" data-filter="additions">Additions</button>
+      <button type="button" aria-pressed="false" data-filter="whole">Whole home</button>
     </div>
   </div>
   <div class="wrap work-grid" id="workGrid">${cards}</div>
@@ -97,18 +98,19 @@ ${filmHero({ lines: ['Video for builders', 'too busy', 'to market.'], media: 'ro
     ${whoGrid('./contact')}
   </div>
 </section>
-<section class="section light packages" style="padding-top:0">
+<section class="section light packages" style="padding-top: clamp(64px, 8vw, 112px)">
   <div class="wrap">
     <h2 class="display d-2 reveal-lines" style="margin:0 0 48px"><span class="line"><span>Three packages,</span></span><span class="line"><span>one for each kind of job.</span></span></h2>
     <div class="packages__grid">
-      <div class="pkg" data-slide="left">
+      <div class="pkg pkg--hero" data-slide="left">
         <div class="pkg__tag">One visit</div>
         <h3>Project Film</h3>
         <div class="pkg__price"><strong>$950</strong>per finished project &middot; <b>$750 for your first</b></div>
         <ul><li>45 to 60 second cinematic project film</li><li>Three vertical reels for Instagram and Facebook</li><li>20+ edited photos, wide to detail</li><li>Delivered in 7 days</li></ul>
+        <p class="pkg__intro"><strong>Founding builder intro.</strong> The first five builders get their first Project Film for $750 in exchange for permission to feature the project.</p>
         <a class="btn btn--blue" href="./contact?package=project-film">Book a project shoot</a>
       </div>
-      <div class="pkg pkg--hero" data-slide="up">
+      <div class="pkg" data-slide="up">
         <div class="pkg__tag">One project, three visits</div>
         <h3>Build Story</h3>
         <div class="pkg__price"><strong>$1,900</strong>per project &middot; before, during, reveal</div>
@@ -132,7 +134,6 @@ ${filmHero({ lines: ['Video for builders', 'too busy', 'to market.'], media: 'ro
       <a class="btn btn--blue" href="./contact?package=website" data-magnetic>Ask about a site</a>
     </div>
     <div class="grid-2 grid-2--3" style="margin-top:64px">
-      <div class="fade-up"><h3 class="display d-4">Founding builder intro</h3><p class="muted" style="margin-top:12px">The first five builders get their first Project Film for $750 in exchange for permission to feature the project.</p></div>
       <div class="fade-up"><h3 class="display d-4">Trade partner licensing</h3><p class="muted" style="margin-top:12px">The cabinet shop, tile setter, and fabricator on a job each want footage of their part. With your okay, I license it to each of them, so your trades get marketing too.</p></div>
       <div class="fade-up"><h3 class="display d-4">AI in the edit</h3><p class="muted" style="margin-top:12px">I use AI tools in the editing room where they save time: cleanup, color, and the tedious parts. Your work is never generated or altered. What's on screen was built by you and filmed on site.</p></div>
     </div>
@@ -213,6 +214,7 @@ ${filmHero({ lines: ['Got a project', 'wrapping up?'], media: 'clips/u136', post
       <div class="form__ok full" id="formOk" role="status" aria-live="polite"></div>
     </form>
     <aside class="contact-aside">
+      <div data-slide="right"><p class="eyebrow">Who I film for</p><p class="lead">Five years of finished projects for Summit Custom Builders, credited by name on every one. <a class="text-link" href="./work">See the work</a></p></div>
       <div data-slide="right"><p class="eyebrow">Call or text</p><a href="tel:${SITE.tel}">${SITE.phone}</a></div>
       <div data-slide="right"><p class="eyebrow">Email</p><a href="mailto:${SITE.email}">${SITE.email}</a></div>
       <div data-slide="right"><p class="eyebrow">Where</p><p class="lead">Denver metro and the Front Range.</p></div>

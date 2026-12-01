@@ -45,6 +45,8 @@ Voice: short, physical, concrete. Builder words (finished project, the next job,
 
 Three packages, three shapes: one visit, one whole project, one monthly rhythm. The website is the upgrade underneath, not a fourth tier. Fewer choices than the competitors, on purpose.
 
+Project Film is the featured card (dark, blue button) and carries the founding-builder line inside it: it is the easiest first yes. Build Story and the Film Plan are the step up, with outline buttons. On the homepage the website is a single text link under the cards; For Builders keeps the full website banner.
+
 | Package | Shape | What they get | Price |
 |---|---|---|---|
 | **Project Film** | One finished project, one visit | A 45 to 60 second cinematic project film (16:9 for web), three vertical reels, 20+ edited photos. Delivered in [7 days]. | [$950; $750 intro for your first project] |
@@ -118,12 +120,12 @@ Page titles:
 
 **5. Recent work**
 - Headline: Recent work: Summit Custom Builders
-- Line: Kitchens, baths, and additions across the Denver metro.
+- Line: Five years ago a friend asked me to film the remodels he was building at Summit. I've been on his job sites ever since, and now I'm booking other builders.
 - Six project cards (muted loops), then See all work.
 
 **5b. Who I film for**
 - Headline: Built for trades where the work is the proof.
-- Cards: Custom home builders · Remodelers and design-build · Kitchen and bath specialists · Additions and ADUs · Outdoor living and pools · The trades behind them (cabinets, tile, counters, framing)
+- Homepage: one row of chips (Custom home builders · Remodelers and design-build · Kitchen and bath specialists · Additions and ADUs · Outdoor living and pools · The trades behind them), then "What I film for each →" to For Builders. The full six cards live on For Builders.
 - Line under: If a homeowner picks you because of how the last job looks, this is for you.
 
 **6. What one project turns into**

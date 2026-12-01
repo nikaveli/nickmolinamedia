@@ -615,7 +615,7 @@ if (filters) {
   const grid = $('#workGrid');
   filters.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b || b.classList.contains('is-active')) return;
-    $$('button', filters).forEach((x) => x.classList.toggle('is-active', x === b));
+    $$('button', filters).forEach((x) => { x.classList.toggle('is-active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
     const f = b.dataset.filter;
     const items = $$('.card', grid);
     const state = Flip.getState(items);
@@ -630,11 +630,11 @@ if (filters) {
 }
 
 /* ---------- Film modal ---------- */
-const modal = $('#filmModal'), filmVideo = $('#filmVideo'), filmClose = $('#filmClose');
+const modal = $('#filmModal'), filmVideo = $('#filmVideo'), filmClose = $('#filmClose'), filmEnd = $('#filmEnd');
 let filmOpener = null;
 function openFilm(src, { loop = false, vertical = false } = {}) {
   filmOpener = document.activeElement;
-  filmVideo.loop = loop; filmVideo.src = src;
+  filmVideo.loop = loop; filmVideo.src = src; if (filmEnd) filmEnd.hidden = true;
   modal.classList.toggle('modal--v', vertical);
   modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false');
   gsap.fromTo('.modal__body', { scale: 0.96, y: 16 }, { scale: 1, y: 0, duration: 0.5, ease: T.enter });
@@ -642,6 +642,14 @@ function openFilm(src, { loop = false, vertical = false } = {}) {
   filmClose.focus({ preventScroll: true });
 }
 $$('[data-film]').forEach((b) => b.addEventListener('click', () => openFilm(b.dataset.film)));
+// When a film (not a looping clip) finishes, ask for the booking instead of leaving a black frame.
+filmVideo?.addEventListener('ended', () => {
+  if (filmVideo.loop || !filmEnd) return;
+  filmEnd.hidden = false;
+  gsap.fromTo(filmEnd, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: T.enter });
+  $('a', filmEnd).focus({ preventScroll: true });
+});
+$('#filmReplay')?.addEventListener('click', () => { filmEnd.hidden = true; filmVideo.currentTime = 0; filmVideo.play().catch(() => {}); filmVideo.focus({ preventScroll: true }); });
 const closeModal = () => {
   gsap.to('.modal__body', { scale: 0.97, y: 10, duration: 0.25, ease: T.exit });
   modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true');
@@ -651,7 +659,7 @@ const closeModal = () => {
 // Tab stays between the close button and the player's controls while the film is open.
 modal?.addEventListener('keydown', (e) => {
   if (e.key !== 'Tab') return;
-  const stops = [filmClose, filmVideo];
+  const stops = filmEnd && !filmEnd.hidden ? [filmClose, ...$$('a, button', filmEnd)] : [filmClose, filmVideo];
   const i = stops.indexOf(document.activeElement);
   e.preventDefault();
   stops[(i + (e.shiftKey ? -1 : 1) + stops.length) % stops.length].focus();

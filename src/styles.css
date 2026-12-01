@@ -707,3 +707,57 @@ main, .footer { overflow-x: clip; }
 .light-page .cta .eyebrow { color: var(--camel); }
 /* Home hero on phones: the copy fills the screen top to bottom, so the pause control sits beside the last row of chips */
 @media (max-width: 900px) { #hero .vid-pause { top: auto; bottom: 112px; } }
+
+/* ---------- Critique round 2 fixes (2026-12-01) ---------- */
+/* About's gear list sits in a .light section, not on a .light-page */
+.light .why__kit { color: var(--muted-dark); }
+
+/* Focus ring: periwinkle is 2.25:1 on cream and white, so light surfaces get a navy ring (dark panels inside them keep blue) */
+.light :focus-visible, .light-page :focus-visible, .work-strip :focus-visible, .form :focus-visible { outline-color: var(--navy); }
+.light .site-banner :focus-visible, .pkg--hero :focus-visible, .light-page .cta :focus-visible { outline-color: var(--blue); }
+.form input:focus, .form select:focus, .form textarea:focus { outline-color: var(--navy); border-color: var(--navy); }
+
+/* Small camel text over bright footage: a left-side scrim behind the hero copy, and a deeper fade under card labels */
+@media (min-width: 901px) {
+  .hero__shade { background: linear-gradient(90deg, rgba(0,12,38,0.62) 0%, rgba(0,12,38,0.28) 42%, rgba(0,12,38,0) 70%), linear-gradient(180deg, rgba(0,12,38,0.45) 0%, rgba(0,12,38,0.12) 40%, rgba(0,12,38,0.72) 100%); }
+}
+.card::after { background: linear-gradient(180deg, transparent 38%, rgba(0,12,38,0.55) 68%, rgba(0,12,38,0.9) 100%); }
+.card__meta span { text-shadow: 0 1px 10px rgba(0, 12, 38, 0.6); }
+
+/* Inner-page heroes on phones: the pause control moves from under the menu button to the foot of the frame,
+   and the copy lifts to make room above the pinned booking bar */
+@media (max-width: 900px) {
+  .film-hero .vid-pause { top: auto; bottom: 100px; }
+  .film-hero__copy { padding-bottom: 160px; }
+  .film-hero--short .film-hero__copy { padding-bottom: 96px; }
+  .film-hero--short .vid-pause { bottom: 32px; }
+}
+
+/* Pricing: Project Film is the featured card and carries the founding-builder line */
+.pkg__intro { margin-top: auto; padding: 14px 16px; border-radius: 12px; font-size: 14px; line-height: 1.5; background: rgba(206, 177, 143, 0.1); border: 1px solid rgba(206, 177, 143, 0.32); color: rgba(247, 245, 241, 0.86); }
+.pkg__intro strong { color: var(--camel); font-weight: 700; }
+.pkg__intro + .btn { margin-top: 20px; }
+.packages__more { margin-top: 28px; font-size: 16px; color: var(--muted-dark); }
+.packages__more a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.packages__more a .arrow { display: inline-block; transition: transform 0.4s var(--ease); }
+.packages__more a:hover .arrow { transform: translateX(4px); }
+
+/* Film dialog end card */
+.modal__body { position: relative; }
+.modal__end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 24px; text-align: center; background: rgba(0, 12, 38, 0.88); color: var(--white); }
+.modal__end[hidden] { display: none; }
+.modal__end .display { max-width: 18ch; }
+.modal__end-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.text-link { text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
+
+/* Homepage: who it's for, as one line of chips (the full cards live on /builders) */
+.who__chips { list-style: none; margin: 48px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.who__chips li { padding: 12px 18px; border-radius: 999px; border: 1px solid var(--line-dark); background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; }
+.text-link .arrow { display: inline-block; transition: transform 0.4s var(--ease); }
+.text-link:hover .arrow { transform: translateX(4px); }
+
+/* Screen-reader-only text */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Work filters on phones: the row scrolls sideways, so its right edge fades to show there is more */
+@media (max-width: 900px) { .work-bar .filters { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); } }
+@media (max-width: 700px) { .modal__end { gap: 14px; padding: 16px; } .modal__end .display { font-size: 22px; } .modal__end .btn { padding: 10px 16px; font-size: 14px; } }

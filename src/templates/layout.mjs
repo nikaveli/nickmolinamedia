@@ -116,7 +116,12 @@ ${body}
 
   <div class="modal" id="filmModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project film">
     <button class="modal__close" id="filmClose" aria-label="Close">&times;</button>
-    <div class="modal__body"><video id="filmVideo" controls playsinline preload="none"></video></div>
+    <div class="modal__body"><video id="filmVideo" controls playsinline preload="none"></video>
+      <div class="modal__end" id="filmEnd" hidden>
+        <p class="display d-4">Want your next project filmed like this?</p>
+        <div class="modal__end-actions"><a class="btn btn--blue" href="${base}contact?package=project-film">Book a project shoot</a><button class="btn btn--ghost" type="button" id="filmReplay">Watch again</button></div>
+      </div>
+    </div>
   </div>
 
   <script type="module" src="${base}src/main.js"></script>

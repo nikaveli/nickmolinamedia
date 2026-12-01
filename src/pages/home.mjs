@@ -1,4 +1,4 @@
-import { video, whoGrid, SITE, videoPause } from '../templates/layout.mjs';
+import { video, SITE, videoPause } from '../templates/layout.mjs';
 
 export const HOME_FAQ = [
   { q: "When should I call you?", a: "A week or two before a project wraps. The best footage happens around final walkthrough, before furniture and daily life move in." },
@@ -118,7 +118,7 @@ export function home(projects) {
       <div>
         <p class="eyebrow">Recent work</p>
         <h2 class="display d-3" style="margin-top:16px">Summit Custom Builders</h2>
-        <p class="muted" style="margin-top:10px">Five years of kitchens, baths, and additions for one Denver builder. Now booking others.</p>
+        <p class="muted" style="margin-top:10px; max-width:58ch">Five years ago a friend asked me to film the remodels he was building at Summit. I've been on his job sites ever since, and now I'm booking other builders.</p>
       </div>
       <a class="btn btn--ghost" href="./work" data-magnetic>All work <span class="arrow">&rarr;</span></a>
     </div>
@@ -138,7 +138,8 @@ export function home(projects) {
       </div>
       <p class="lead fade-up">If a homeowner picks you because of how the last job looks, this is for you.</p>
     </div>
-    ${whoGrid('./builders')}
+    <ul class="who__chips fade-up">${['Custom home builders', 'Remodelers and design-build', 'Kitchen and bath specialists', 'Additions and ADUs', 'Outdoor living and pools', 'The trades behind them'].map((t) => `<li>${t}</li>`).join('')}</ul>
+    <p class="fade-up" style="margin-top:28px"><a class="text-link" href="./builders">What I film for each <span class="arrow">&rarr;</span></a></p>
   </div>
 </section>
 
@@ -170,12 +171,6 @@ export function home(projects) {
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee light" aria-hidden="true">
-  <div class="marquee__track" id="marquee">
-    ${Array(4).fill('<span>Document <i>&middot;</i> Film <i>&middot;</i> Show <i>&middot;</i> Prove <i>&middot;</i> Stay visible <i>&middot;</i> Finish strong <i>&middot;</i></span>').join('\n    ')}
-  </div>
-</div>
 
 <!-- DURING THE BUILD -->
 <section class="section light">
@@ -243,14 +238,15 @@ export function home(projects) {
       <p class="lead fade-up">Three shapes, nothing else to decode: one visit, one whole project, or a monthly rhythm. No contract on the first one. Start with a project, and stay when you see what it brings in.</p>
     </div>
     <div class="packages__grid">
-      <div class="pkg" data-slide="left">
+      <div class="pkg pkg--hero" data-slide="left">
         <div class="pkg__tag">One visit</div>
         <h3>Project Film</h3>
         <div class="pkg__price"><strong>$950</strong>per finished project &middot; <b>$750 for your first</b></div>
         <ul><li>45 to 60 second cinematic project film</li><li>Three vertical reels for Instagram and Facebook</li><li>20+ edited photos, wide to detail</li><li>Delivered in 7 days</li></ul>
+        <p class="pkg__intro"><strong>Founding builder intro.</strong> The first five builders get their first Project Film for $750 in exchange for permission to feature the project.</p>
         <a class="btn btn--blue" href="./contact?package=project-film">Book a project shoot</a>
       </div>
-      <div class="pkg pkg--hero" data-slide="up">
+      <div class="pkg" data-slide="up">
         <div class="pkg__tag">One project, three visits</div>
         <h3>Build Story</h3>
         <div class="pkg__price"><strong>$1,900</strong>per project &middot; before, during, reveal</div>
@@ -265,20 +261,12 @@ export function home(projects) {
         <a class="btn btn--ghost" href="./contact?package=film-plan">Talk about the plan</a>
       </div>
     </div>
-    <p class="packages__note fade-up"><span><strong>Founding builder intro.</strong> The first five builders get their first Project Film for $750 in exchange for permission to feature the project.</span><a href="./builders">See the details <span class="arrow">&rarr;</span></a></p>
-    <div class="site-banner" data-slide="up">
-      <div>
-        <p class="eyebrow">The upgrade</p>
-        <h3 class="display d-4" style="margin-top:12px">Signature Website, built around your footage.</h3>
-        <p class="muted" style="margin-top:10px; max-width:60ch">A cinematic home page and a project page for every job we film, built by me so the film and the site are made for each other. From $2,500.</p>
-      </div>
-      <a class="btn btn--blue" href="./contact?package=website" data-magnetic>Ask about a site</a>
-    </div>
+    <p class="packages__more fade-up">Need the website too? <a href="./contact?package=website">A Signature Website built around your footage, from $2,500 <span class="arrow">&rarr;</span></a></p>
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="section light" style="padding-top:0">
+<section class="section light" style="padding-top: clamp(64px, 8vw, 112px)">
   <div class="wrap grid-2">
     <div class="sticky">
       <h2 class="display d-3 reveal-lines"><span class="line"><span>What builders</span></span><span class="line"><span>ask first.</span></span></h2>
