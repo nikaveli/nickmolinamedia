@@ -56,7 +56,7 @@ ${pre}
     <nav class="nav__links" aria-label="Primary">
       <a href="${base}work">Work</a>
       <a href="${base}portfolio">Portfolio</a>
-      <a href="${base}services">Services</a>
+      <a href="${base}services">Project Videos</a>
       <a href="${base}builders">For Builders</a>
       <a href="${base}#packages">Pricing</a>
       <a href="${base}about">About</a>
@@ -71,7 +71,7 @@ ${pre}
       <a href="${base}">Home</a>
       <a href="${base}work">Work</a>
       <a href="${base}portfolio">Portfolio</a>
-      <a href="${base}services">Services</a>
+      <a href="${base}services">Project Videos</a>
       <a href="${base}builders">For Builders</a>
       <a href="${base}#packages">Pricing</a>
       <a href="${base}about">About</a>
@@ -97,7 +97,7 @@ ${body}
       <nav class="footer__links" aria-label="Footer">
         <a href="${base}work">Work</a>
         <a href="${base}portfolio">Portfolio</a>
-      <a href="${base}services">Services</a>
+      <a href="${base}services">Project Videos</a>
         <a href="${base}builders">For Builders</a>
         <a href="${base}#packages">Pricing</a>
         <a href="${base}about">About</a>
