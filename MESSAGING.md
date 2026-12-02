@@ -196,6 +196,7 @@ Page: `/services`, source `src/pages/services.mjs`. A second service beside on-s
 - Hero: "Your project photos, brought to life." Eyebrow: "New from Nick Molina Media".
 - Pinned lines: "You have amazing project photos." / "They're sitting in a folder." / "Now watch them move."
 - Prices: free sample video; $197 per project (six videos), $150 each for five or more; $397 a month for one project posted for them; $697 a month for two. Month to month. Extra project for a monthly client, $150.
+- On the homepage: one full-width footage section (`#project-videos` in `src/pages/home.mjs`) between "During the build" and "Why me". Eyebrow "New: Project Videos", headline "Already finished it? / Bring it back to life.", button "See Project Videos", line "Free sample from one of your own projects." Plus one line under the packages: "Already have project photos? Project Videos, from $197 a project".
 - Wording rules: it is a service Nick offers. Never say "AI", "tool", "software" or "technology", never name the product behind it, and never describe the process closely enough to search for. Say "videos", not "reels". No promise of leads, rankings or reach. If a builder asks directly whether it is AI, answer truthfully.
 - Footage: Summit clips made by this service (Nick confirmed 2026-12-02). Every clip on the page was checked start to end: no camera gear or bags in frame, and none where something was added to the room. Full-screen scenes use the 1080p encodes in `public/media/hd/`.
 

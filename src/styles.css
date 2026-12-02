@@ -788,3 +788,9 @@ main, .footer { overflow-x: clip; }
 .is-services .film-hero__title { max-width: 18ch; }
 /* Contact form: a field hidden for the chosen service stays hidden (labels are flex) */
 .form label[hidden] { display: none; }
+/* ---------- Homepage: Project Videos interlude (2026-12-02) ---------- */
+/* The closing section at a shorter height, so the real closing call is still the biggest moment on the page */
+.cta--mid { min-height: 78vh; padding: clamp(72px, 10vw, 140px) 0; }
+.cta--mid .cta__in .d-2 { max-width: 16ch; margin-left: auto; margin-right: auto; }
+.cta--mid em { color: var(--camel); }
+.light-page .cta--mid .eyebrow, .cta--mid .eyebrow { color: var(--camel); }
