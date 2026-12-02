@@ -108,7 +108,7 @@ ${filmHero({
   <div class="wrap">
     <div class="grid-2" style="align-items:end">
       <div><h2 class="display d-2 reveal-lines"><span class="line"><span>You build homes</span></span><span class="line"><span>people stop</span></span><span class="line"><span>and <em>stare at.</em></span></span></h2></div>
-      <p class="lead fade-up">Your Instagram should do the same. You spent eight months on that house. It got twelve photos, one post, and then it disappeared down the feed. Every project you've finished is a story you can still tell. One project becomes six videos. Ten projects becomes sixty.</p>
+      <p class="lead fade-up">Your Instagram should do the same. You spent eight months on that house. It got twelve photos, one post, and then it disappeared down the feed. Every project you've finished is a story you can still tell. One project becomes six videos. Ten projects become sixty.</p>
     </div>
     <div class="phones" data-phones>
       ${phones.map((id) => `<div class="phone"><video muted playsinline loop preload="metadata" data-src="./media/clips/${id}.mp4" poster="./media/clips/${id}.jpg" aria-label="Vertical project video"></video></div>`).join('')}

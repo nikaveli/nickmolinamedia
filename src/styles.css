@@ -794,3 +794,16 @@ main, .footer { overflow-x: clip; }
 .cta--mid .cta__in .d-2 { max-width: 16ch; margin-left: auto; margin-right: auto; }
 .cta--mid em { color: var(--camel); }
 .light-page .cta--mid .eyebrow, .cta--mid .eyebrow { color: var(--camel); }
+
+/* ---------- Mobile pass (2026-12-02) ---------- */
+/* Each headline line is a clipping mask for its reveal, which also cut the soft text shadow into a visible box
+   on a phone. Once the lines are in, the mask comes off and the shadow fades out naturally. */
+.hero__title.is-in .line, .film-hero__title.is-in .line { overflow: visible; }
+.film-hero__lead { text-wrap: pretty; }
+/* Hero support copy sits on bright footage on a phone, so it gets a tighter, darker shadow there */
+@media (max-width: 700px) { .film-hero__lead { color: rgba(247, 245, 241, 0.97); text-shadow: 0 1px 3px rgba(0, 12, 38, 0.65), 0 1px 22px rgba(0, 12, 38, 0.8); } }
+/* The swipe row of phones runs edge to edge on a phone, so cards slide off the screen instead of being cut at the page margin,
+   and it leaves room underneath for their shadows */
+@media (max-width: 700px) { .phones { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); padding-bottom: 56px; margin-bottom: -44px; scrollbar-width: none; } .phones::-webkit-scrollbar { display: none; } }
+/* No single word left alone on the last line of support copy */
+.lead, .packages__more, .pkg__list li, .faq p { text-wrap: pretty; }

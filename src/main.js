@@ -177,7 +177,7 @@ if (hero) {
   // Staged entrance: headline leads, support copy and CTAs follow (staging + follow-through)
   motion(() => {
     gsap.timeline({ delay: 0.1 })
-      .to('#heroTitle .line > span', { y: 0, duration: 1.3, ease: T.enter, stagger: T.lineStagger })
+      .to('#heroTitle .line > span', { y: 0, duration: 1.3, ease: T.enter, stagger: T.lineStagger, onComplete: () => document.getElementById('heroTitle')?.classList.add('is-in') })
       .to('.hero__content .fade-up', { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: T.enter, stagger: 0.1 }, '-=0.8');
   });
   if (reduce) gsap.set('#heroTitle .line > span, .hero__content .fade-up', { y: 0, opacity: 1, filter: 'none' });
@@ -240,7 +240,7 @@ $$('[data-film-hero]').forEach((fh) => {
     gsap.timeline({ delay: ARRIVING ? 0.5 : 0.15 })
       .to(media, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'power4.inOut' }, 0)
       .to(vid, { scale: 1, duration: 2.4, ease: 'power3.out' }, 0)
-      .to(lines, { y: 0, duration: 1.25, ease: T.enter, stagger: T.lineStagger }, 0.55)
+      .to(lines, { y: 0, duration: 1.25, ease: T.enter, stagger: T.lineStagger, onComplete: () => fh.querySelector('.film-hero__title')?.classList.add('is-in') }, 0.55)
       .to(rest, { opacity: 1, y: 0, duration: 0.9, ease: T.enter, stagger: 0.1 }, 0.95);
     gsap.to(vid, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: fh, start: 'top top', end: 'bottom top', scrub: true } });
     gsap.fromTo(copy, { yPercent: 0, autoAlpha: 1 }, { yPercent: -14, autoAlpha: 0, ease: 'none', immediateRender: false, scrollTrigger: { trigger: fh, start: 'top top', end: '70% top', scrub: true } });
