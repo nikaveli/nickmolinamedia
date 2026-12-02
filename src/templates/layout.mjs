@@ -56,6 +56,7 @@ ${pre}
     <nav class="nav__links" aria-label="Primary">
       <a href="${base}work">Work</a>
       <a href="${base}portfolio">Portfolio</a>
+      <a href="${base}services">Services</a>
       <a href="${base}builders">For Builders</a>
       <a href="${base}#packages">Pricing</a>
       <a href="${base}about">About</a>
@@ -70,6 +71,7 @@ ${pre}
       <a href="${base}">Home</a>
       <a href="${base}work">Work</a>
       <a href="${base}portfolio">Portfolio</a>
+      <a href="${base}services">Services</a>
       <a href="${base}builders">For Builders</a>
       <a href="${base}#packages">Pricing</a>
       <a href="${base}about">About</a>
@@ -95,6 +97,7 @@ ${body}
       <nav class="footer__links" aria-label="Footer">
         <a href="${base}work">Work</a>
         <a href="${base}portfolio">Portfolio</a>
+      <a href="${base}services">Services</a>
         <a href="${base}builders">For Builders</a>
         <a href="${base}#packages">Pricing</a>
         <a href="${base}about">About</a>
@@ -142,7 +145,7 @@ export const videoPause = `<button class="vid-pause" type="button" aria-label="P
 
 // Full-bleed footage hero for inner pages. The frame opens like a film gate on arrival (see main.js).
 // `lines` is the h1, one entry per line; `media` is a path under /media without extension.
-export function filmHero({ lines, lead = '', media, poster, base = './', foot = '', cls = '' }) {
+export function filmHero({ lines, lead = '', media, poster, base = './', foot = '', cls = '', eyebrow = '' }) {
   const p = poster || media + '.jpg';
   return `
 <section class="film-hero ${cls}" data-film-hero>
@@ -150,6 +153,7 @@ export function filmHero({ lines, lead = '', media, poster, base = './', foot = 
   <div class="film-hero__shade"></div>
   ${videoPause}
   <div class="film-hero__copy">
+    ${eyebrow ? `<p class="eyebrow film-hero__eyebrow fh-in">${eyebrow}</p>` : ''}
     <h1 class="display d-1 film-hero__title">${lines.map((l) => `<span class="line"><span>${l}</span></span>`).join('')}</h1>
     ${lead ? `<p class="lead film-hero__lead fh-in">${lead}</p>` : ''}
     ${foot ? `<div class="film-hero__foot fh-in">${foot}</div>` : ''}

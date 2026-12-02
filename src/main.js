@@ -698,7 +698,7 @@ form?.addEventListener('submit', async (e) => {
 // A package button elsewhere on the site arrives as ?package=…; preselect it so the choice carries through.
 const pkgSelect = $('#formPackage');
 if (pkgSelect) {
-  const want = { 'project-film': 'Project Film', 'build-story': 'Build Story', 'film-plan': 'Builder Film Plan', website: 'Signature Website' }[new URLSearchParams(location.search).get('package')];
+  const want = { 'project-film': 'Project Film', 'build-story': 'Build Story', 'film-plan': 'Builder Film Plan', website: 'Signature Website', 'project-videos': 'Project Videos', 'video-plan': 'Monthly Video Plan' }[new URLSearchParams(location.search).get('package')];
   if (want) pkgSelect.value = want;
 }
 

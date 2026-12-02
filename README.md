@@ -20,6 +20,7 @@ npm run preview
 - `src/styles.css` — design tokens (Builder Navy, Site Blue, Craft Camel, Walnut, Workshop White), layout, components.
 - `src/main.js` — all animation: pinned shrinking hero, pinned three-room sequence, horizontal work strip, stacked deliverable cards, marquee, reveals, nav, menu, FAQ, film modal, lazy video.
 - `public/media/` — encoded web video (hero 16:9 and 9:16, room loops, card loops, two Summit films), `photos/` galleries, and `clips/` — every unique 5–6 s Summit clip (184, ids `u001`–`u184`, 960 px, ~70 MB) with a poster each. Rebuild with `bash scripts/encode-clips.sh <unique.tsv> public/media/clips` (the tsv is id, md5, duration, source path).
+- `src/pages/services.mjs` — the Project Videos service page (`/services`). Its full-screen scenes play 1080p encodes in `public/media/hd/<id>.mp4`, made from the same originals as the clip catalog: `ffmpeg -nostdin -i <source> -an -vf "scale=1920:-2,fps=24" -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart public/media/hd/<id>.mp4`.
 - `src/pages/portfolio.mjs` — the parallax portfolio: a chapter per room type with a full-bleed clip and a sliding word, then a four-column wall whose columns drift at different speeds; every tile is a loop and opens in the lightbox.
 
 ## Source footage

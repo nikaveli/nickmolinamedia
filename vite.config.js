@@ -8,6 +8,7 @@ const pages = {
   work: resolve(root, 'work.html'),
   portfolio: resolve(root, 'portfolio.html'),
   builders: resolve(root, 'builders.html'),
+  services: resolve(root, 'services.html'),
   about: resolve(root, 'about.html'),
   contact: resolve(root, 'contact.html'),
   notfound: resolve(root, '404.html'),

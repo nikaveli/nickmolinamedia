@@ -774,3 +774,15 @@ main, .footer { overflow-x: clip; }
 .film-hero__or { color: rgba(247, 245, 241, 0.78); font-size: 14px; }
 /* Problem phone: the search label stays on one line beside the three dots */
 .phone__hud b { white-space: nowrap; font-size: 11px; letter-spacing: 0.03em; }
+
+/* ---------- Services page (2026-12-02) ---------- */
+/* Film hero label: sits above the headline; buttons in the hero foot line up like the contact page's */
+/* Camel washes out over bright footage, so the hero label is white with a firm shadow */
+.film-hero__eyebrow { margin-bottom: 20px; color: var(--white); text-shadow: 0 1px 14px rgba(0, 12, 38, 0.85), 0 0 2px rgba(0, 12, 38, 0.6); }
+.is-services .film-hero__foot { align-items: center; gap: 12px; margin-top: 28px; }
+.reels h2 em { color: var(--camel); }
+/* Six nav links and eight menu links: keep the row clear of the logo and the menu inside a short screen */
+@media (max-width: 1280px) { .nav__links { gap: 20px; } }
+@media (max-width: 1040px) { .nav__links { gap: 14px; font-size: 13px; } }
+.menu__links a { font-size: clamp(32px, min(10vw, 6.4vh), 72px); }
+.is-services .film-hero__title { max-width: 18ch; }

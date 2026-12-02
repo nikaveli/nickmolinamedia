@@ -188,6 +188,17 @@ Page titles:
 - Who it's for: Remodelers, custom home builders, design-build firms, kitchen and bath specialists, and the trades behind them.
 - Package blurbs (from section 3), then How it works, Questions, and Book a project shoot.
 
+### SERVICES (Project Videos, added 2026-12-02)
+
+Page: `/services`, source `src/pages/services.mjs`. A second service beside on-site filming: the builder's existing project photos become short videos, sold by the project or posted for them monthly. Full offer and email copy live outside the repo in `~/Downloads/builder-reels-offer.md` and `builder-reels-messaging.md`.
+
+- Message, in three beats: a new video service is now available, you already have amazing project photos, let me bring them to life.
+- Hero: "Your project photos, brought to life." Eyebrow: "New from Nick Molina Media".
+- Pinned lines: "You have amazing project photos." / "They're sitting in a folder." / "Now watch them move."
+- Prices: free sample video; $197 per project (six videos), $150 each for five or more; $397 a month for one project posted for them; $697 a month for two. Month to month. Extra project for a monthly client, $150.
+- Wording rules: it is a service Nick offers. Never say "AI", "tool", "software" or "technology", never name the product behind it, and never describe the process closely enough to search for. Say "videos", not "reels". No promise of leads, rankings or reach. If a builder asks directly whether it is AI, answer truthfully.
+- Footage: Summit clips made by this service (Nick confirmed 2026-12-02). Every clip on the page was checked start to end: no camera gear or bags in frame, and none where something was added to the room. Full-screen scenes use the 1080p encodes in `public/media/hd/`.
+
 ### ABOUT
 - Headline: I'm Nick. I show up.
 - Body: I've been building websites for local businesses since the early 2000s, and behind a camera just as long. The pattern I kept seeing: the best builders had the worst photos. Their work was excellent. The proof of it was six blurry shots on a phone.
