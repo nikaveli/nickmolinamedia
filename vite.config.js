@@ -12,8 +12,10 @@ const pages = {
   contact: resolve(root, 'contact.html'),
   notfound: resolve(root, '404.html'),
 };
-for (const f of readdirSync(resolve(root, 'work')).filter((f) => f.endsWith('.html'))) {
-  pages['work-' + f.replace('.html', '')] = resolve(root, 'work', f);
+for (const section of ['work', 'watch']) {
+  for (const f of readdirSync(resolve(root, section)).filter((f) => f.endsWith('.html'))) {
+    pages[section + '-' + f.replace('.html', '')] = resolve(root, section, f);
+  }
 }
 
 // Production (Cloudflare static assets, html_handling: auto-trailing-slash) serves /portfolio and
