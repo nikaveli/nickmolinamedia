@@ -247,18 +247,15 @@ $$('[data-film-hero]').forEach((fh) => {
   });
 });
 
-/* ---------- Problem: three reels swipe past inside the phone while the clock runs to thirty seconds ---------- */
+/* ---------- Problem: three builders' reels swipe past inside the phone as the section scrolls ---------- */
 const pPhone = $('#problemPhone');
 if (pPhone) {
   motion(() => {
-    const reel = $('[data-reel]', pPhone), timer = $('[data-timer]', pPhone), dots = $$('.phone__dots i', pPhone), device = $('.phone', pPhone);
-    let shown = -1;
+    const reel = $('[data-reel]', pPhone), dots = $$('.phone__dots i', pPhone), device = $('.phone', pPhone);
     gsap.timeline({
       scrollTrigger: {
         trigger: pPhone, start: 'top 82%', end: 'bottom 22%', scrub: isTouch ? true : 0.6, invalidateOnRefresh: true,
         onUpdate: (self) => {
-          const sec = Math.round(self.progress * 30);
-          if (sec !== shown) { shown = sec; timer.textContent = '0:' + String(sec).padStart(2, '0'); }
           const i = Math.min(2, Math.floor(self.progress * 3));
           dots.forEach((d, k) => d.classList.toggle('is-on', k <= i));
         },

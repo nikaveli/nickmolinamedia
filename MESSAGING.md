@@ -109,8 +109,9 @@ Page titles:
 - All you have is six phone photos.
 
 **3. The problem**
-- Headline: Homeowners decide in thirty seconds, on a phone.
-- Body: The next homeowner is comparing three builders tonight, on a phone, in about thirty seconds each. They are not reading your reviews first. They are looking for proof. The builder whose work they can actually see gets the call.
+- Headline: They size you up on a phone, before they call.
+- Body: Before a homeowner calls, they look you up on their phone, often next to a couple of other builders. A finished project they can actually see makes a stronger first impression than any list of services. The builder whose work they can see gives them a reason to call.
+- Don't put a number on it. There is no source for how many seconds a homeowner spends or how many builders they compare, so the copy says what happens, not how long it takes. Don't use "thirty seconds" or any other made-up statistic in posts either.
 
 **4. How it works**
 - Headline: Everything from one visit.

@@ -772,3 +772,5 @@ main, .footer { overflow-x: clip; }
 .is-contact .film-hero__foot { align-items: center; gap: 12px; margin-top: 28px; }
 .film-hero__foot .btn { text-decoration: none; }
 .film-hero__or { color: rgba(247, 245, 241, 0.78); font-size: 14px; }
+/* Problem phone: the search label stays on one line beside the three dots */
+.phone__hud b { white-space: nowrap; font-size: 11px; letter-spacing: 0.03em; }

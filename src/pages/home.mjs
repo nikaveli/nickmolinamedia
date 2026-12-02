@@ -63,23 +63,23 @@ export function home(projects) {
   </div>
 </section>
 
-<!-- PROBLEM: thirty seconds on a phone -->
+<!-- PROBLEM: homeowners size you up on a phone -->
 <section class="section light problem">
   <div class="wrap problem__grid">
     <h2 class="problem__big reveal-lines">
-      <span class="line"><span>Homeowners decide</span></span>
-      <span class="line"><span>in thirty seconds,</span></span>
-      <span class="line"><span>on a phone.</span></span>
+      <span class="line"><span>They size you up</span></span>
+      <span class="line"><span>on a phone,</span></span>
+      <span class="line"><span>before they call.</span></span>
     </h2>
     <div class="problem__phone" id="problemPhone" aria-hidden="true">
       <div class="phone phone--lg">
         <div class="phone__reel" data-reel>
           ${['u033', 'u048', 'u045'].map((id) => `<video muted playsinline loop preload="metadata" data-src="./media/clips/${id}.mp4" poster="./media/clips/${id}.jpg"></video>`).join('')}
         </div>
-        <div class="phone__hud"><b data-timer>0:00</b><span class="phone__dots"><i class="is-on"></i><i></i><i></i></span></div>
+        <div class="phone__hud"><b>Builders near me</b><span class="phone__dots"><i class="is-on"></i><i></i><i></i></span></div>
       </div>
     </div>
-    <p class="lead problem__lead fade-up">The next homeowner is comparing three builders tonight, on a phone, in about thirty seconds each. They are not reading your reviews first. They are looking for proof. The builder whose work they can see gets the call. The others never hear about the job.</p>
+    <p class="lead problem__lead fade-up">Before a homeowner calls, they look you up on their phone, often next to a couple of other builders. A finished project they can actually see makes a stronger first impression than any list of services. The builder whose work they can see gives them a reason to call.</p>
   </div>
 </section>
 
