@@ -713,6 +713,7 @@ if (pkgSelect) {
   pkgSelect.addEventListener('change', sync);
   // Arriving from the services page: the hero asks for a project, not a shoot.
   if (isVideoPackage()) {
+    document.title = 'Send Me a Project | Nick Molina Media';
     const lines = $$('.film-hero__title .line > span'), lead = $('.film-hero__lead');
     if (lines.length === 2) { lines[0].textContent = 'Send me'; lines[1].textContent = 'one project.'; }
     if (lead) lead.textContent = "Paste a link to one finished project. I'll get back to you within one business day.";

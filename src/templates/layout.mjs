@@ -8,7 +8,7 @@ export const SITE = {
   facebook: 'https://facebook.com/nickmolinamedia',
 };
 
-export function layout({ title, description, body, bodyClass = '', depth = 0, path = '/', jsonld = [], noindex = false, preload = [] }) {
+export function layout({ title, description, body, bodyClass = '', depth = 0, path = '/', jsonld = [], noindex = false, preload = [], mobileCta = { label: 'Book a shoot', href: 'contact' } }) {
   const base = depth ? '../'.repeat(depth) : './';
   const canonical = SITE.url + path;
   // Schema.org JSON-LD. Only facts that are visible on the page go in here.
@@ -117,7 +117,7 @@ ${body}
 
   <div class="mobile-cta">
     <a class="mobile-cta__text" href="sms:${SITE.tel}" aria-label="Text me at ${SITE.phone}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3.5h14A1.5 1.5 0 0 1 18.5 5v8a1.5 1.5 0 0 1-1.5 1.5H8.2L4.5 17.6v-3.1H3A1.5 1.5 0 0 1 1.5 13V5A1.5 1.5 0 0 1 3 3.5z"/></svg>Text me</a>
-    <a class="mobile-cta__book" href="${base}contact">Book a shoot</a>
+    <a class="mobile-cta__book" href="${base}${mobileCta.href}">${mobileCta.label}</a>
   </div>
 
   <div class="modal" id="filmModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project film">
