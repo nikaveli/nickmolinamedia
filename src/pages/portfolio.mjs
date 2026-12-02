@@ -80,7 +80,7 @@ export function portfolio(projects) {
   <div class="pf-hero__copy">
     <p class="eyebrow">Portfolio &middot; ${total} clips</p>
     <h1 class="display d-1 reveal-lines"><span class="line"><span>Every clip.</span></span><span class="line"><span>Every project.</span></span></h1>
-    <p class="lead fade-up">Built by Summit Custom Builders. Filmed by Nick Molina Media. Scroll, or jump to a room.</p>
+    <p class="lead fade-up">Built by Summit Custom Builders. Video by Nick Molina Media. Scroll, or jump to a room.</p>
     <nav class="pf-jump fade-up" aria-label="Jump to chapter">
       ${CHAPTERS.map((c) => `<a href="#${c.id}">${c.word}</a>`).join('')}<a href="#reels">Reels</a>
     </nav>

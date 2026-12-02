@@ -166,7 +166,7 @@ Page titles:
 
 ### WORK
 - Headline: The work
-- Subhead: Finished projects from Colorado builders, filmed on site.
+- Subhead: Finished projects from one Denver builder, Summit Custom Builders. (The footage is a mix of clips filmed on site and Project Videos made from photos, so site copy credits "video by Nick Molina Media" and does not say every clip was filmed on site.)
 - Filters: Kitchens · Baths · Additions · Whole home
 - Each card: muted loop, "[Room], [City]", builder credit.
 

@@ -23,18 +23,18 @@ const firstPublished = (file) => { try { return execSync(`git log --diff-filter=
 // Project meta description: the first sentence of the blurb plus the credit, kept near 155 characters.
 const projectDescription = (p) => {
   const first = p.blurb.split(/(?<=\.)\s+/)[0];
-  const credit = ' Built by Summit Custom Builders, filmed on site by Nick Molina Media.';
+  const credit = ' Built by Summit Custom Builders, video by Nick Molina Media.';
   if ((first + credit).length <= 158) return first + credit;
   if (first.length <= 158) return first;
-  return `${p.room} in ${p.city}, built by Summit Custom Builders and filmed on site by Nick Molina Media.`;
+  return `${p.room} in ${p.city}, built by Summit Custom Builders, with video by Nick Molina Media.`;
 };
 const pages = [];
 const page = (file, opts) => { pages.push(file); w(file, layout({ ...opts, path: pathOf(file) })); };
 
 page('index.html', { title: 'Construction Videographer in Denver, CO | Nick Molina Media', description: 'Cinematic project films, reels, and photography for Colorado builders and remodelers. One visit, flat price. Your last job should sell your next one.', body: home(projects), bodyClass: 'is-home', jsonld: [business(), faq(HOME_FAQ)],
   preload: [{ href: 'media/hero-mobile-poster.jpg', media: '(max-width: 699px) and (orientation: portrait)' }, { href: 'media/hero-poster.jpg', media: '(min-width: 700px)' }] });
-page('work.html', { title: 'Builder Project Films and Photography | Nick Molina Media', description: 'Finished kitchens, baths, and additions from Colorado builders, filmed on site by Nick Molina Media.', body: work(projects), bodyClass: 'is-film', preload: [{ href: 'media/hero-u081.jpg' }], jsonld: [breadcrumbs([['Home', '/'], ['Work', '/work']])] });
-page('portfolio.html', { title: 'Portfolio: Every Clip, Every Project | Nick Molina Media', description: 'A parallax wall of every project clip filmed for Summit Custom Builders: kitchens, baths, additions, whole homes, and vertical reels.', body: portfolio(projects), bodyClass: 'is-portfolio', jsonld: [breadcrumbs([['Home', '/'], ['Portfolio', '/portfolio']])] });
+page('work.html', { title: 'Builder Project Films and Photography | Nick Molina Media', description: 'Finished kitchens, baths, and additions from a Colorado builder, in video and photos by Nick Molina Media.', body: work(projects), bodyClass: 'is-film', preload: [{ href: 'media/hero-u081.jpg' }], jsonld: [breadcrumbs([['Home', '/'], ['Work', '/work']])] });
+page('portfolio.html', { title: 'Portfolio: Every Clip, Every Project | Nick Molina Media', description: 'A parallax wall of every project clip made for Summit Custom Builders: kitchens, baths, additions, whole homes, and vertical reels.', body: portfolio(projects), bodyClass: 'is-portfolio', jsonld: [breadcrumbs([['Home', '/'], ['Portfolio', '/portfolio']])] });
 page('services.html', { title: 'Project Videos From Your Photos | Nick Molina Media', description: 'A new video service for Colorado builders and remodelers. Your finished project photos, brought to life as video and posted for you every week. Free sample first.', body: services(), bodyClass: 'is-film is-services', mobileCta: { label: 'Send me a project', href: 'contact?package=project-videos' }, preload: [{ href: 'media/hd/u078.jpg' }], jsonld: [faq(SERVICES_FAQ), breadcrumbs([['Home', '/'], ['Project Videos', '/services']])] });
 page('builders.html', { title: 'Video and Photography Packages for Builders | Nick Molina Media', description: 'Project Film, Builder Film Plan, and Signature Website packages for Denver builders and remodelers. Flat prices, one visit.', body: builders(), bodyClass: 'is-film', preload: [{ href: 'media/room-addition.jpg' }], jsonld: [offers(), faq(BUILDER_FAQ.map((f) => ({ q: f.q, a: f.a }))), breadcrumbs([['Home', '/'], ['For Builders', '/builders']])] });
 page('about.html', { title: 'About Nick Molina | Nick Molina Media', description: 'Nick Molina films finished projects for Colorado builders, in person, every time. Based in Denver.', body: about(), bodyClass: 'is-film', preload: [{ href: 'media/hero-u152.jpg' }], jsonld: [person(), breadcrumbs([['Home', '/'], ['About', '/about']])] });

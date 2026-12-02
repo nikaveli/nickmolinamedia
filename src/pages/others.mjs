@@ -42,7 +42,7 @@ export function work(projects) {
       <div class="card__meta"><h3>${p.title}</h3><span>${p.room} &middot; ${p.city}</span></div>
     </a>`).join('');
   return `
-${filmHero({ lines: ['The work.'], media: 'clips/u081', poster: 'hero-u081.jpg', lead: `${projects.length} finished projects from one Denver builder, Summit Custom Builders, every one filmed on site in a single visit. This is what your next homeowner would see.` })}
+${filmHero({ lines: ['The work.'], media: 'clips/u081', poster: 'hero-u081.jpg', lead: `${projects.length} finished projects from one Denver builder, Summit Custom Builders. This is what your next homeowner would see.` })}
 <section class="light work-bar">
   <div class="wrap">
     <h2 class="sr-only">Finished projects</h2>
@@ -237,11 +237,11 @@ export function project(p, projects) {
   }).join('');
   const details = p.details.map((d, k) => `<div class="detail" data-slide="right"><b>0${k + 1}</b>${d}</div>`).join('');
   const headline = {
-    Addition: ['An addition,', 'filmed during the build and at the finish.'],
-    'Whole home': ['A whole home,', 'filmed room by room in one visit.'],
-  }[p.room] || [`${p.room} remodel,`, 'filmed in one visit.'];
+    Addition: ['An addition,', 'from framing to finish.'],
+    'Whole home': ['A whole home,', 'shown room by room.'],
+  }[p.room] || [`${p.room} remodel,`, 'built by Summit Custom Builders.'];
   return `
-${filmHero({ lines: [p.title], media: p.loop, base: '../', cls: 'film-hero--project', foot: `<span>${p.room} &middot; ${p.city}</span><span>Built by <a href="https://summitcustombuilders.net" rel="noopener">Summit Custom Builders</a> &middot; Filmed by Nick Molina Media</span>` })}
+${filmHero({ lines: [p.title], media: p.loop, base: '../', cls: 'film-hero--project', foot: `<span>${p.room} &middot; ${p.city}</span><span>Built by <a href="https://summitcustombuilders.net" rel="noopener">Summit Custom Builders</a> &middot; Video by Nick Molina Media</span>` })}
 <section class="section light" style="padding-bottom:0">
   <div class="wrap grid-2">
     <div><p class="eyebrow fade-up">The project</p><h2 class="display d-3 reveal-lines" style="margin-top:20px"><span class="line"><span>${headline[0]}</span></span><span class="line"><span>${headline[1]}</span></span></h2></div>
