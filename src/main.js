@@ -690,16 +690,33 @@ form?.addEventListener('submit', async (e) => {
     const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
     if (!r.ok) throw new Error('send failed');
     err.hidden = true;
-    const ok = $('#formOk'); ok.textContent = "Got it. I'll call or text you within one business day to lock in a date.";
+    const ok = $('#formOk'); ok.textContent = isVideoPackage() ? "Got it. I'll take a look at your project and get back to you within one business day." : "Got it. I'll call or text you within one business day to lock in a date.";
     gsap.from(ok, { y: 12, opacity: 0, duration: 0.5, ease: T.enter });
     form.reset(); btn.textContent = 'Sent';
   } catch { btn.disabled = false; btn.textContent = 'Try again'; err.hidden = false; }
 });
 // A package button elsewhere on the site arrives as ?package=…; preselect it so the choice carries through.
 const pkgSelect = $('#formPackage');
+// Project Videos are made from photos the builder already has, so that choice asks for a link instead of a
+// shoot date and the button says what it sends.
+const isVideoPackage = () => ['Project Videos', 'Monthly Video Plan'].includes(pkgSelect?.value);
 if (pkgSelect) {
   const want = { 'project-film': 'Project Film', 'build-story': 'Build Story', 'film-plan': 'Builder Film Plan', website: 'Signature Website', 'project-videos': 'Project Videos', 'video-plan': 'Monthly Video Plan' }[new URLSearchParams(location.search).get('package')];
   if (want) pkgSelect.value = want;
+  const submit = $('button[type=submit]', form), finish = $('#formFinish'), link = $('#formLink');
+  const sync = () => {
+    const v = isVideoPackage();
+    submit.textContent = v ? 'Send my project' : 'Request a shoot';
+    finish.hidden = v; link.hidden = !v;
+  };
+  sync();
+  pkgSelect.addEventListener('change', sync);
+  // Arriving from the services page: the hero asks for a project, not a shoot.
+  if (isVideoPackage()) {
+    const lines = $$('.film-hero__title .line > span'), lead = $('.film-hero__lead');
+    if (lines.length === 2) { lines[0].textContent = 'Send me'; lines[1].textContent = 'one project.'; }
+    if (lead) lead.textContent = "Paste a link to one finished project. I'll get back to you within one business day.";
+  }
 }
 
 /* ---------- Arriving on an in-page link from another page (the menu's Pricing link) ----------

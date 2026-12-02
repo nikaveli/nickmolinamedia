@@ -786,3 +786,5 @@ main, .footer { overflow-x: clip; }
 @media (max-width: 1040px) { .nav__links { gap: 14px; font-size: 13px; } }
 .menu__links a { font-size: clamp(32px, min(10vw, 6.4vh), 72px); }
 .is-services .film-hero__title { max-width: 18ch; }
+/* Contact form: a field hidden for the chosen service stays hidden (labels are flex) */
+.form label[hidden] { display: none; }
