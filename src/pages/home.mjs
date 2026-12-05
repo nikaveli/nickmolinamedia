@@ -274,7 +274,7 @@ export function home(projects) {
       </div>
     </div>
     <p class="packages__more fade-up">Need the website too? <a href="./contact?package=website">A Signature Website built around your footage, from $2,500 <span class="arrow">&rarr;</span></a></p>
-    <p class="packages__more fade-up" style="margin-top:12px">Already have project photos? <a href="./services">Project Videos, from $197 a project <span class="arrow">&rarr;</span></a></p>
+    <p class="packages__more fade-up" style="margin-top:12px">Already have project photos? <a href="./services">Project Videos, $150 a project <span class="arrow">&rarr;</span></a></p>
   </div>
 </section>
 

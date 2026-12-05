@@ -199,7 +199,7 @@ ${filmHero({ lines: ['Got a project', 'wrapping up?'], media: 'clips/u136', post
         <option value="Build Story">Build Story: three visits, $1,900</option>
         <option value="Builder Film Plan">Builder Film Plan: $1,200 a month</option>
         <option value="Signature Website">Signature Website: from $2,500</option>
-        <option value="Project Videos">Project Videos from your photos: $197 per project, free sample first</option>
+        <option value="Project Videos">Project Videos from your photos: $150 per project, free sample first</option>
         <option value="Monthly Video Plan">Monthly Video Plan: from $397 a month</option>
       </select></label>
       <label><span>Name <span class="form__req">Required</span></span><input name="name" required autocomplete="name" /></label>
