@@ -129,6 +129,17 @@ export function home(projects) {
   </div>
 </section>
 
+<!-- PROOF: a quote from Summit -->
+<section class="section light proof">
+  <div class="wrap proof__in">
+    <img class="proof__logo fade-up" src="./brand/summit-custom-builders.png" alt="Summit Custom Builders" width="520" height="485" loading="lazy" />
+    <figure class="proof__quote">
+      <blockquote class="display d-4 fade-up">&ldquo;Nick has filmed our finished projects for five years, and he makes the work look the way it does when you walk through it. When a homeowner looks us up, his videos and photos are what they see.&rdquo;</blockquote>
+      <figcaption class="muted fade-up">Rick Fleenor, Summit Custom Builders</figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- WHO I FILM FOR -->
 <section class="section light who">
   <div class="wrap">

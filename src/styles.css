@@ -807,3 +807,14 @@ main, .footer { overflow-x: clip; }
 @media (max-width: 700px) { .phones { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); padding-bottom: 56px; margin-bottom: -44px; scrollbar-width: none; } .phones::-webkit-scrollbar { display: none; } }
 /* No single word left alone on the last line of support copy */
 .lead, .packages__more, .pkg__list li, .faq p { text-wrap: pretty; }
+
+/* Proof: the Summit quote on the home page */
+.proof__in { display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
+.proof__logo { width: 100%; height: auto; }
+.proof__quote { margin: 0; }
+.proof__quote blockquote { margin: 0; line-height: 1.18; }
+.proof__quote figcaption { margin-top: 20px; font-weight: 600; }
+@media (max-width: 720px) {
+  .proof__in { grid-template-columns: 1fr; }
+  .proof__logo { max-width: 150px; }
+}
