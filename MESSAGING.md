@@ -50,8 +50,8 @@ Project Film is the featured card (dark, blue button) and carries the founding-b
 | Package | Shape | What they get | Price |
 |---|---|---|---|
 | **Project Film** | One finished project, one visit | A 45 to 60 second cinematic project film (16:9 for web), three vertical reels, 20+ edited photos. Delivered in [7 days]. | [$950; $750 intro for your first project] |
-| **Build Story** | One project, three visits | Visit one is the before. A middle visit catches framing, tile, or cabinet day. The final visit is the reveal. You get a before-and-after film, the finished project film, six reels, and 30+ photos. | [$1,900] |
-| **Builder Film Plan** | Monthly, six-month plan | One finished-project film shoot a month plus one in-progress visit. Reels and photos posted to your Google Business Profile. Your feeds and your Google profile stay current while the big reveals are months out. | [$1,200 a month] |
+| **Build Story** | One project, three visits | Visit one is the before. A middle visit catches framing, tile, or cabinet day. The final visit is the reveal. You get a before-and-after film, the finished project film, six reels, and 30+ photos. | [$2,400] |
+| **Builder Film Plan** | Monthly, six-month plan | One finished-project film shoot a month plus one in-progress visit. Reels and photos posted to your Google Business Profile. Your feeds and your Google profile stay current while the big reveals are months out. | [$1,500 a month] |
 
 **Signature Website** (the upgrade): a site built around your footage, with a project page for every job we film. Built by me, so the film and the site are made for each other. [From $2,500.]
 
@@ -195,9 +195,9 @@ Page: `/services`, source `src/pages/services.mjs`. A second service beside on-s
 - Message, in three beats: a new video service is now available, you already have amazing project photos, let me bring them to life.
 - Hero: "Your project photos, brought to life." Eyebrow: "New from Nick Molina Media".
 - Pinned lines: "You have amazing project photos." / "They're sitting in a folder." / "Now watch them move."
-- Prices: free sample video; $197 per project (six videos), $150 each for five or more; $397 a month for one project posted for them; $697 a month for two. Month to month. Extra project for a monthly client, $150.
-- On the homepage: one full-width footage section (`#project-videos` in `src/pages/home.mjs`) between "During the build" and "Why me". Eyebrow "New: Project Videos", headline "Already finished it? / Bring it back to life.", button "See Project Videos", line "Free sample from one of your own projects." Plus one line under the packages: "Already have project photos? Project Videos, from $197 a project".
-- Wording rules: it is a service Nick offers. Never say "AI", "tool", "software" or "technology", never name the product behind it, and never describe the process closely enough to search for. Say "videos", not "reels". No promise of leads, rankings or reach. If a builder asks directly whether it is AI, answer truthfully.
+- Prices (revised 2026-12-05): free sample video; $150 per project (six videos); $397 a month for one project posted for them. Month to month. Extra project for a monthly client, $150. The $697 two-project plan was dropped.
+- On the homepage: one full-width footage section (`#project-videos` in `src/pages/home.mjs`) between "During the build" and "Why me". Eyebrow "New: Project Videos", headline "Already finished it? / Bring it back to life.", button "See Project Videos", line "Free sample from one of your own projects." Plus one line under the packages: "Already have project photos? Project Videos, $150 a project".
+- Wording rules: it is a service Nick offers. Never say "AI", "tool", "software" or "technology", never name the product behind it, and never describe the process closely enough to search for. Say "videos", not "reels". No promise of leads, rankings or reach. If a builder asks directly whether it is AI, answer truthfully. One exception, approved 2026-12-05: copy may name the AI label Instagram and Facebook require on these videos (since 2026-12-02 an unlabelled realistic video is dropped from recommendations). Do not claim "nothing faked", "nothing added" or "checked frame by frame"; say each video is checked against the originals and remade if a detail has shifted.
 - Footage: Summit clips made by this service (Nick confirmed 2026-12-02). Every clip on the page was checked start to end: no camera gear or bags in frame, and none where something was added to the room. Full-screen scenes use the 1080p encodes in `public/media/hd/`.
 
 ### ABOUT

@@ -272,19 +272,20 @@ export function home(projects) {
       <div class="pkg" data-slide="up">
         <div class="pkg__tag">One project, three visits</div>
         <h3>Build Story</h3>
-        <div class="pkg__price"><strong>$1,900</strong>per project &middot; before, during, reveal</div>
+        <div class="pkg__price"><strong>$2,400</strong>per project &middot; before, during, reveal</div>
         <ul><li>Visit one: the before, same angles you'll see again at the end</li><li>Middle visit: framing, tile day, or cabinet install</li><li>Final visit: the reveal</li><li>Before-and-after film, project film, six reels, 30+ photos</li></ul>
         <a class="btn btn--ghost" href="./contact?package=build-story">Book a Build Story</a>
       </div>
       <div class="pkg" data-slide="right">
         <div class="pkg__tag">Every month</div>
         <h3>Builder Film Plan</h3>
-        <div class="pkg__price"><strong>$1,200</strong>per month &middot; six-month plan</div>
+        <div class="pkg__price"><strong>$1,500</strong>per month &middot; six-month plan</div>
         <ul><li>One finished-project film shoot a month</li><li>One in-progress visit a month</li><li>Reels and photos posted to your Google Business Profile</li><li>Your feeds stay current while the reveals are months out</li></ul>
         <a class="btn btn--ghost" href="./contact?package=film-plan">Talk about the plan</a>
       </div>
     </div>
-    <p class="packages__more fade-up">Need the website too? <a href="./contact?package=website">A Signature Website built around your footage, from $2,500 <span class="arrow">&rarr;</span></a></p>
+    <p class="packages__more fade-up">A $250 deposit holds your date. The balance is due when your files arrive. Need another day on site? Extra visits are $450.</p>
+    <p class="packages__more fade-up" style="margin-top:12px">Need the website too? <a href="./contact?package=website">A Signature Website built around your footage, from $2,500 <span class="arrow">&rarr;</span></a></p>
     <p class="packages__more fade-up" style="margin-top:12px">Already have project photos? <a href="./services">Project Videos, $150 a project <span class="arrow">&rarr;</span></a></p>
   </div>
 </section>

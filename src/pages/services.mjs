@@ -3,14 +3,16 @@ import { video, filmHero, SITE } from '../templates/layout.mjs';
 // Project Videos: a new service that turns a builder's existing project photos into short videos.
 // Wording rules for this page (see MESSAGING.md, "Project Videos"): it is a service Nick offers. Never name
 // the method or anything a reader could search for, and never promise leads, rankings or reach.
+// One exception since 2026-12-05: the page may name the AI label Instagram and Facebook require on these videos.
 
 export const SERVICES_FAQ = [
   { q: 'Will this get me leads?', a: "It helps you win the people already looking at you. Most of your jobs come from referrals and people searching for you, and every one of those people checks you out online before they call. This makes sure what they find helps you close. I'll send you the numbers every month so you can judge for yourself." },
   { q: 'Do I have to film anything?', a: "No. Every video is made from photos you already have. They're probably on your website right now." },
-  { q: 'Is that really my project in the video?', a: 'Yes. Every video is made only from your own photos, and I check every frame against the originals before it goes anywhere.' },
+  { q: 'Is that really my project in the video?', a: 'Yes. Every video is made only from your own photos. I watch each one against the originals and remake any where a detail has shifted.' },
+  { q: 'Why does Instagram show an AI label on these?', a: "Because they're made from photos, not filmed. Since December 2026, Instagram and Facebook stop recommending a realistic video like this if it's posted without their AI label. The label itself doesn't reduce reach. On a monthly plan I switch it on for you. If you post them yourself, I'll show you where it is." },
   { q: 'What if I only have a few projects photographed?', a: 'One project is enough to start. When you need more, I can photograph or film your next finished job.' },
   { q: 'Who took your photos?', a: "If a photographer shot them, check that your agreement covers marketing use. I'll ask before anything is posted." },
-  { q: 'Am I locked into a contract?', a: 'No. A single project is a one-time price, and the monthly plans run month to month. Cancel any time.' },
+  { q: 'Am I locked into a contract?', a: 'No. A single project is a one-time price, and the monthly plan runs month to month. Cancel any time.' },
 ];
 
 // Vertical clips, each checked start to end: no gear in frame, nothing added to the room.
@@ -69,7 +71,7 @@ ${filmHero({
     </h2>
     <div class="steps__list">
       <div class="step step--media" data-step data-slide="right"><div class="step__media" data-reveal-clip><video muted playsinline loop preload="metadata" data-src="./media/clips/u013.mp4" poster="./media/clips/u013.jpg" aria-hidden="true"></video></div><div class="step__num">01</div><h3>Pick a project.</h3><p>Any finished job with good photos. They're probably already on your website.</p></div>
-      <div class="step step--media" data-step data-slide="right"><div class="step__media" data-reveal-clip><video muted playsinline loop preload="metadata" data-src="./media/clips/u130.mp4" poster="./media/clips/u130.jpg" aria-hidden="true"></video></div><div class="step__num">02</div><h3>I bring it to life.</h3><p>One project becomes six short videos, each one checked frame by frame so every cabinet line and tile joint is true to what you built.</p></div>
+      <div class="step step--media" data-step data-slide="right"><div class="step__media" data-reveal-clip><video muted playsinline loop preload="metadata" data-src="./media/clips/u130.mp4" poster="./media/clips/u130.jpg" aria-hidden="true"></video></div><div class="step__num">02</div><h3>I bring it to life.</h3><p>One project becomes six short videos. I watch each one against your photos and remake any where a cabinet line or tile joint has shifted.</p></div>
       <div class="step step--media" data-step data-slide="right"><div class="step__media" data-reveal-clip><video muted playsinline loop preload="metadata" data-src="./media/clips/u137.mp4" poster="./media/clips/u137.jpg" aria-hidden="true"></video></div><div class="step__num">03</div><h3>I post them for you.</h3><p>Instagram, Facebook, and your Google profile, every week, with captions written for homeowners in your area.</p></div>
     </div>
   </div>
@@ -134,12 +136,12 @@ ${filmHero({
   </div>
 </section>
 
-<!-- NOTHING FAKED -->
+<!-- YOUR REAL PHOTOS -->
 <section class="section camel credit">
   <div class="wrap grid-2" style="align-items:center">
-    <h2 class="display d-3 reveal-lines"><span class="line"><span>Your real project.</span></span><span class="line"><span>Nothing faked.</span></span></h2>
+    <h2 class="display d-3 reveal-lines"><span class="line"><span>Your real project.</span></span><span class="line"><span>Your real photos.</span></span></h2>
     <div>
-      <p class="lead fade-up">Every video is made only from your real photos of your real project. Nothing is added to the room and nothing is taken out. I review every one before it goes anywhere, and if a single frame looks off, it doesn't get posted.</p>
+      <p class="lead fade-up">Every video starts from your own photos of your own project. Turning a still photo into video can shift small details, so I watch each one against your originals and remake any that drift. If I can't get one right, you don't get it.</p>
     </div>
   </div>
 </section>
@@ -153,12 +155,12 @@ ${filmHero({
       </div>
       <p class="lead fade-up">Because that's how you work. One project becomes six videos. Buy them by the project, or have me post them for you every month. Start with a free sample and decide from there.</p>
     </div>
-    <div class="packages__grid">
+    <div class="packages__grid packages__grid--two">
       <div class="pkg pkg--hero" data-slide="left">
         <div class="pkg__tag">Start here</div>
         <h3>One Project</h3>
         <div class="pkg__price"><strong>$150</strong>per project &middot; <b>six videos, free sample first</b></div>
-        <ul><li>Six short videos from one finished project</li><li>A caption written for each one</li><li>Files delivered, yours to post anywhere</li><li>Every frame checked against your photos</li></ul>
+        <ul><li>Six short videos from one finished project</li><li>A caption written for each one</li><li>Files delivered, yours to post anywhere</li><li>Every video checked against your photos</li></ul>
         <p class="pkg__intro"><strong>Free sample first.</strong> Send me a link to one project and I'll send back a video made from it. No charge, nothing to sign.</p>
         <a class="btn btn--blue" href="./contact?package=project-videos">Send me a project</a>
       </div>
@@ -166,15 +168,8 @@ ${filmHero({
         <div class="pkg__tag">Every week</div>
         <h3>Monthly, One Project</h3>
         <div class="pkg__price"><strong>$397</strong>per month &middot; month to month</div>
-        <ul><li>One project a month, six new videos</li><li>Posted for you on Instagram, Facebook, and Google</li><li>At least one new video every week</li><li>A report every month</li></ul>
+        <ul><li>One project a month, six new videos</li><li>Posted for you on Instagram, Facebook, and Google, with the label each one requires</li><li>At least one new video every week</li><li>A report every month</li></ul>
         <a class="btn btn--ghost" href="./contact?package=video-plan">Start with one a month</a>
-      </div>
-      <div class="pkg" data-slide="right">
-        <div class="pkg__tag">Two or three a week</div>
-        <h3>Monthly, Two Projects</h3>
-        <div class="pkg__price"><strong>$697</strong>per month &middot; month to month</div>
-        <ul><li>Two projects a month, twelve new videos</li><li>Posted for you on Instagram, Facebook, and Google</li><li>Two to three new videos every week</li><li>A report every month</li></ul>
-        <a class="btn btn--ghost" href="./contact?package=video-plan">Start with two a month</a>
       </div>
     </div>
     <p class="packages__more fade-up">Month to month, cancel any time. Just finished a new job? Monthly clients add an extra project for $150.</p>

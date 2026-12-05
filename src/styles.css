@@ -258,6 +258,7 @@ em { font-style: italic; }
 
 /* ---------- Packages ---------- */
 .packages__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+.packages__grid--two { grid-template-columns: repeat(2, 1fr); }
 .pkg { background: #fff; border: 1px solid var(--line-dark); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; min-height: 100%; transition: transform 0.5s var(--ease), box-shadow 0.5s; }
 .pkg:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(11,20,48,0.12); }
 .pkg--hero { background: var(--navy); color: var(--white); border-color: var(--navy); }

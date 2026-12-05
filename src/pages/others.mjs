@@ -113,18 +113,19 @@ ${filmHero({ lines: ['Video for builders', 'too busy', 'to market.'], media: 'ro
       <div class="pkg" data-slide="up">
         <div class="pkg__tag">One project, three visits</div>
         <h3>Build Story</h3>
-        <div class="pkg__price"><strong>$1,900</strong>per project &middot; before, during, reveal</div>
+        <div class="pkg__price"><strong>$2,400</strong>per project &middot; before, during, reveal</div>
         <ul><li>Visit one: the before, same angles you'll see again at the end</li><li>Middle visit: framing, tile day, or cabinet install</li><li>Final visit: the reveal</li><li>Before-and-after film, project film, six reels, 30+ photos</li></ul>
         <a class="btn btn--ghost" href="./contact?package=build-story">Book a Build Story</a>
       </div>
       <div class="pkg" data-slide="right">
         <div class="pkg__tag">Every month</div>
         <h3>Builder Film Plan</h3>
-        <div class="pkg__price"><strong>$1,200</strong>per month &middot; six-month plan</div>
+        <div class="pkg__price"><strong>$1,500</strong>per month &middot; six-month plan</div>
         <ul><li>One finished-project film shoot a month</li><li>One in-progress visit a month</li><li>Reels and photos posted to your Google Business Profile</li><li>Your feeds stay current while the reveals are months out</li></ul>
         <a class="btn btn--ghost" href="./contact?package=film-plan">Talk about the plan</a>
       </div>
     </div>
+    <p class="packages__more fade-up">A $250 deposit holds your date. The balance is due when your files arrive. Need another day on site? Extra visits are $450.</p>
     <div class="site-banner" data-slide="up">
       <div>
         <p class="eyebrow">The upgrade</p>
@@ -135,7 +136,7 @@ ${filmHero({ lines: ['Video for builders', 'too busy', 'to market.'], media: 'ro
     </div>
     <div class="grid-2 grid-2--3" style="margin-top:64px">
       <div class="fade-up"><h3 class="display d-4">Trade partner licensing</h3><p class="muted" style="margin-top:12px">The cabinet shop, tile setter, and fabricator on a job each want footage of their part. With your okay, I license it to each of them, so your trades get marketing too.</p></div>
-      <div class="fade-up"><h3 class="display d-4">Your real work, nothing faked</h3><p class="muted" style="margin-top:12px">Every film, photo, and video shows the project the way you built it. Nothing is added to a room and nothing is taken out. I check every frame before it goes anywhere.</p></div>
+      <div class="fade-up"><h3 class="display d-4">Your real work, shown as built</h3><p class="muted" style="margin-top:12px">Films and photos are shot on site and show the project the way you built it. Videos made from your photos are checked against the originals, and any where a detail has shifted are remade.</p></div>
     </div>
   </div>
 </section>
@@ -196,11 +197,11 @@ ${filmHero({ lines: ['Got a project', 'wrapping up?'], media: 'clips/u136', post
       <label class="full">What you're booking<select name="package" id="formPackage">
         <option value="Not sure yet">Not sure yet</option>
         <option value="Project Film">Project Film: one visit, $950 ($750 for your first)</option>
-        <option value="Build Story">Build Story: three visits, $1,900</option>
-        <option value="Builder Film Plan">Builder Film Plan: $1,200 a month</option>
+        <option value="Build Story">Build Story: three visits, $2,400</option>
+        <option value="Builder Film Plan">Builder Film Plan: $1,500 a month</option>
         <option value="Signature Website">Signature Website: from $2,500</option>
         <option value="Project Videos">Project Videos from your photos: $150 per project, free sample first</option>
-        <option value="Monthly Video Plan">Monthly Video Plan: from $397 a month</option>
+        <option value="Monthly Video Plan">Monthly Video Plan: $397 a month</option>
       </select></label>
       <label><span>Name <span class="form__req">Required</span></span><input name="name" required autocomplete="name" /></label>
       <label>Company<input name="company" autocomplete="organization" /></label>
